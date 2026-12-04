@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Cadence — Ajit's Self-Paced ML Roadmap</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#09090b',
+              900: '#111114',
+              850: '#18181c',
+              800: '#202026',
+              700: '#2c2c34',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(113, 113, 122, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(113, 113, 122, 0.6); }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.45; transform: scaleY(0.6); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+    .wave-bar { animation: pulseSoft 1.2s ease-in-out infinite; }
+    .wave-bar:nth-child(2) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.4s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.6s; }
+    .zen-active #main-header,
+    .zen-active #quote-bar,
+    .zen-active #main-nav { display: none !important; }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-surface-950 dark:text-zinc-100 min-h-screen antialiased selection:bg-emerald-500/30">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Header -->
+  <header id="main-header" class="sticky top-0 z-30 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-surface-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-mono text-sm font-semibold shrink-0 shadow-sm">
+          ∇
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">ML Cadence</h1>
+            <span class="hidden sm:inline-flex text-[11px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-surface-800 text-zinc-600 dark:text-zinc-400">Ajit · Applied ML</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="header-consistency-btn" type="button" title="View Consistency & Rewards"
+          class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-surface-900 hover:border-emerald-500/50 transition">
+          <span id="header-consistency-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="hidden md:inline text-zinc-500 dark:text-zinc-400">Consistency</span>
+          <span id="header-consistency-val" class="font-mono font-semibold">70</span>
+        </button>
+
+        <button id="header-coins-btn" type="button" title="Open Rewards Shop"
+          class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-surface-900 hover:border-amber-500/50 transition">
+          <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-500"></i>
+          <span id="header-coins-val" class="font-mono font-semibold">0</span>
+        </button>
+
+        <button id="header-focus-btn" type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-sm">
+          <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Focus</span>
+        </button>
+
+        <button id="theme-toggle-btn" type="button" title="Toggle Dark/Light Theme"
+          class="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle High-Impact Quote Bar -->
+  <div id="quote-bar" class="border-b border-zinc-200/70 dark:border-zinc-800/60 bg-zinc-100/60 dark:bg-surface-900/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-2.5 min-w-0 text-xs sm:text-sm">
+        <span class="text-emerald-600 dark:text-emerald-400 font-mono text-xs shrink-0 mt-0.5 sm:mt-0">#</span>
+        <p class="text-zinc-700 dark:text-zinc-300 leading-snug">
+          <span id="quote-text" class="italic"></span>
+          <span id="quote-author" class="ml-1.5 text-zinc-500 font-medium not-italic"></span>
+        </p>
+      </div>
+      <button id="next-quote-btn" type="button" title="Next quote"
+        class="p-1.5 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/60 dark:hover:bg-surface-800 transition shrink-0">
+        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav id="main-nav" class="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto">
+      <button type="button" data-tab="roadmap" class="nav-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+        <i data-lucide="map" class="w-4 h-4"></i>
+        <span>Roadmap</span>
+      </button>
+      <button type="button" data-tab="practice" class="nav-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+        <i data-lucide="flask-conical" class="w-4 h-4"></i>
+        <span>Practice Arena</span>
+      </button>
+      <button type="button" data-tab="companies" class="nav-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+        <i data-lucide="building-2" class="w-4 h-4"></i>
+        <span>Companies</span>
+      </button>
+      <button type="button" data-tab="focus" class="nav-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+        <i data-lucide="timer" class="w-4 h-4"></i>
+        <span>Focus Mode</span>
+      </button>
+      <button type="button" data-tab="rewards" class="nav-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+        <i data-lucide="trophy" class="w-4 h-4"></i>
+        <span>Rewards</span>
+      </button>
+      <button type="button" data-tab="toolkit" class="nav-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+        <i data-lucide="cpu" class="w-4 h-4"></i>
+        <span>ML Toolkit</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== TAB 1: SELF-PACED ML ROADMAP ==================== -->
+    <section id="view-roadmap" class="tab-view space-y-6">
+      <!-- Everyday Progress Strip (Rolling 28 Days, 4:00 AM Rollover, No Rigid Dates) -->
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm font-semibold">Self-Paced ML Roadmap · Everyday Progress</h2>
+              <span id="late-night-pill" class="hidden text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Late-Night Mode</span>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+              No rigid calendar dates — just hit your daily progress target every day. Rolls over at <span class="font-mono text-zinc-700 dark:text-zinc-300">4:00 AM</span>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <div class="flex items-center gap-1.5">
+              <span class="text-zinc-500 dark:text-zinc-400">Daily Goal:</span>
+              <select id="daily-goal-select"
+                class="px-2 py-1 rounded-lg font-mono text-xs bg-zinc-50 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-700 focus:outline-none">
+                <option value="1">1 task/day</option>
+                <option value="2" selected>2 tasks/day</option>
+                <option value="3">3 tasks/day</option>
+              </select>
+            </div>
+            <div class="font-mono">
+              <span id="roadmap-overall-count" class="font-semibold text-emerald-600 dark:text-emerald-400">0 / 68</span>
+              <span class="text-zinc-500 dark:text-zinc-400 ml-1">tracks done</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Progress Bar -->
+        <div class="mb-4 p-3 rounded-xl bg-zinc-50 dark:bg-surface-850 border border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 text-xs">
+            <span id="today-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <span class="font-medium">Today's Progress (<span id="effective-today-label" class="font-mono"></span>):</span>
+            <span id="today-actions-text" class="font-mono font-semibold">0 / 2</span>
+          </div>
+          <div class="w-full sm:w-56 h-1.5 rounded-full bg-zinc-200 dark:bg-surface-700 overflow-hidden">
+            <div id="today-goal-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Rolling 28-Day Activity Heatmap -->
+        <div id="activity-strip" class="grid grid-cols-7 sm:grid-cols-14 lg:grid-cols-[repeat(28,minmax(0,1fr))] gap-1.5"></div>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 text-[11px] text-zinc-500 dark:text-zinc-400">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Goal Hit</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-violet-500"></span>Overdrive (+Extra)</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/80"></span>Partial</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/75"></span>Missed (since start)</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-surface-850"></span>Before Start</span>
+        </div>
+      </div>
+
+      <!-- Two-Column Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left (2 cols): Phase Selector + Conceptual & Applied Module Cards -->
+        <div class="lg:col-span-2 space-y-4">
+          <!-- Phase Pills -->
+          <div id="phase-pills" class="flex flex-wrap gap-1.5"></div>
+
+          <!-- Active Phase Header & Modules -->
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-zinc-100 dark:border-zinc-800">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="phase-badge" class="font-mono text-xs px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium">Phase 1</span>
+                  <span id="phase-ratio" class="text-xs font-mono text-zinc-500 dark:text-zinc-400">0 / 8 tracks</span>
+                </div>
+                <h2 id="phase-title" class="text-lg font-semibold mt-1.5 tracking-tight"></h2>
+                <p id="phase-desc" class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5"></p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="prev-phase-btn" type="button" title="Previous Phase"
+                  class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button id="next-phase-btn" type="button" title="Next Phase"
+                  class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 mb-5 h-1.5 rounded-full bg-zinc-100 dark:bg-surface-800 overflow-hidden">
+              <div id="phase-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Modules Container -->
+            <div id="phase-modules-list" class="space-y-4"></div>
+          </div>
+
+          <!-- Daily ML Engineering Habits -->
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-sm font-semibold">Daily ML Practitioner Habits</h3>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400">+5 XP each · Resets daily at 4:00 AM</p>
+              </div>
+              <span id="habits-count" class="text-xs font-mono text-zinc-500 dark:text-zinc-400">0 / 3</span>
+            </div>
+            <div id="daily-habits-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Right (1 col): Consistency Score + Daily Reminder + Sync -->
+        <div class="space-y-4">
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-semibold">Consistency Score</h3>
+              <span id="consistency-tier" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Ready</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="consistency-score-big" class="text-4xl font-mono font-bold tracking-tight">70</span>
+              <span class="text-xs text-zinc-500 dark:text-zinc-400 font-mono">/ 100 (120 max)</span>
+            </div>
+            <div class="h-2 rounded-full bg-zinc-100 dark:bg-surface-800 overflow-hidden mt-3">
+              <div id="consistency-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 70%"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-4 text-xs">
+              <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-surface-850 border border-zinc-100 dark:border-zinc-800/80">
+                <div class="text-zinc-500 dark:text-zinc-400">Streak</div>
+                <div id="stat-streak" class="font-mono font-semibold text-base mt-0.5">0d</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-surface-850 border border-zinc-100 dark:border-zinc-800/80">
+                <div class="text-zinc-500 dark:text-zinc-400">Active Days</div>
+                <div id="stat-active-days" class="font-mono font-semibold text-base mt-0.5">0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-surface-850 border border-zinc-100 dark:border-zinc-800/80">
+                <div class="text-zinc-500 dark:text-zinc-400">Missed (-8)</div>
+                <div id="stat-missed" class="font-mono font-semibold text-base mt-0.5 text-rose-500">0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-surface-850 border border-zinc-100 dark:border-zinc-800/80">
+                <div class="text-zinc-500 dark:text-zinc-400">Extra (+4)</div>
+                <div id="stat-extra" class="font-mono font-semibold text-base mt-0.5 text-violet-500">0</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-3 leading-relaxed">
+              Every checked concept, applied lab, quiz, or company problem counts toward your daily goal. Missing a day deducts <strong>8 pts</strong>; doing extra earns <strong>+4 pts</strong> Overdrive.
+            </p>
+          </div>
+
+          <!-- Daily Reminder Widget -->
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="bell" class="w-4 h-4 text-emerald-500"></i>
+                <h3 class="text-sm font-semibold">Daily Reminder</h3>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input id="reminder-toggle" type="checkbox" class="sr-only peer" checked />
+                <div class="w-9 h-5 bg-zinc-200 dark:bg-zinc-700 peer-checked:bg-emerald-600 rounded-full transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="reminder-time-input" type="time" value="21:00"
+                class="flex-1 px-3 py-2 rounded-lg text-sm font-mono bg-zinc-50 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-emerald-500" />
+              <button id="test-reminder-btn" type="button"
+                class="px-3 py-2 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+                Test
+              </button>
+            </div>
+            <p id="reminder-countdown" class="text-xs text-zinc-500 dark:text-zinc-400 mt-2.5 font-mono">Next reminder in —</p>
+          </div>
+
+          <!-- Sync Card -->
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold">Phone ↔ Laptop Sync</span>
+              <span class="text-[11px] text-zinc-500 dark:text-zinc-400">JSON Backup</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="export-data-btn" type="button"
+                class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Export
+              </button>
+              <button id="import-data-btn" type="button"
+                class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PRACTICE ARENA (CONCEPTUAL & APPLIED) ==================== -->
+    <section id="view-practice" class="tab-view hidden space-y-5">
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-base font-semibold">In-App ML Practice Arena</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Test both conceptual depth and applied Python / PyTorch / FastAPI implementation right here</p>
+          </div>
+          <div class="inline-flex p-1 rounded-xl bg-zinc-100 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-800 self-start">
+            <button id="practice-mode-conceptual" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition">Conceptual Quiz (20)</button>
+            <button id="practice-mode-applied" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition">Applied Coding Labs (10)</button>
+          </div>
+        </div>
+
+        <!-- Conceptual Quiz View -->
+        <div id="practice-conceptual-panel" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+            <select id="quiz-phase-filter"
+              class="px-3 py-1.5 rounded-lg text-xs bg-zinc-50 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-700 focus:outline-none">
+              <option value="All">All 8 Phases</option>
+              <option value="1">Phase 1 · Math for ML</option>
+              <option value="2">Phase 2 · Data &amp; Feature Eng.</option>
+              <option value="3">Phase 3 · Classical ML</option>
+              <option value="4">Phase 4 · Deep Learning &amp; PyTorch</option>
+              <option value="5">Phase 5 · Attention &amp; Transformers</option>
+              <option value="6">Phase 6 · LLMs, RAG &amp; LoRA</option>
+              <option value="7">Phase 7 · MLOps &amp; Serving</option>
+              <option value="8">Phase 8 · ML System Design</option>
+            </select>
+            <div class="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+              Mastered: <span id="quiz-mastered-count" class="text-emerald-600 dark:text-emerald-400 font-semibold">0 / 20</span> (+15 XP each)
+            </div>
+          </div>
+          <div id="quiz-cards-list" class="space-y-4"></div>
+        </div>
+
+        <!-- Applied Labs View -->
+        <div id="practice-applied-panel" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+            <span class="text-xs text-zinc-500 dark:text-zinc-400">Draft your logic in the scratchpad, verify every engineering checkpoint, and compare against the reference solution.</span>
+            <div class="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+              Labs Completed: <span id="labs-completed-count" class="text-emerald-600 dark:text-emerald-400 font-semibold">0 / 10</span> (+40 XP each)
+            </div>
+          </div>
+          <div id="applied-labs-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: COMPANIES ==================== -->
+    <section id="view-companies" class="tab-view hidden space-y-5">
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-semibold">Company-Wise ML Interview Bank</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Conceptual, coding &amp; ML system design questions asked at AI-driven, product tech &amp; fintech companies</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="company-search-input" type="text" placeholder="Search topic or question..."
+              class="px-3 py-1.5 rounded-lg text-xs bg-zinc-50 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-emerald-500 w-44" />
+            <select id="company-type-filter"
+              class="px-2.5 py-1.5 rounded-lg text-xs bg-zinc-50 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-700 focus:outline-none">
+              <option value="All">All Rounds</option>
+              <option value="Conceptual">Conceptual</option>
+              <option value="Applied Coding">Applied Coding</option>
+              <option value="ML System Design">ML System Design</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="company-pills" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <div class="mb-4 p-3 rounded-xl bg-zinc-50 dark:bg-surface-850 border border-zinc-100 dark:border-zinc-800">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span id="active-company-name" class="font-semibold">All Target Companies</span>
+            <span id="active-company-ratio" class="font-mono text-zinc-500 dark:text-zinc-400">0 / 24</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-zinc-200 dark:bg-surface-700 overflow-hidden">
+            <div id="active-company-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="company-questions-list" class="divide-y divide-zinc-100 dark:divide-zinc-800/80"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FOCUS MODE ==================== -->
+    <section id="view-focus" class="tab-view hidden">
+      <div class="max-w-2xl mx-auto space-y-5">
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-6 sm:p-8 text-center relative">
+          <button id="zen-toggle-btn" type="button"
+            class="absolute top-4 right-4 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            <span id="zen-toggle-label">Zen Mode</span>
+          </button>
+
+          <!-- Active Module Picker -->
+          <div class="max-w-md mx-auto mb-6 text-left">
+            <label for="focus-module-select" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">Active ML Module</label>
+            <div class="flex items-center gap-2">
+              <select id="focus-module-select"
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl text-xs sm:text-sm bg-zinc-50 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-emerald-500"></select>
+              <a id="focus-yt-link" href="https://www.youtube.com/watch?v=kYB8IZa5AuE" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition shrink-0 flex items-center gap-1">
+                <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+                <span>Watch</span>
+              </a>
+            </div>
+            <p id="focus-module-applied" class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 font-mono"></p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-zinc-100 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-800 mb-6">
+            <button id="mode-countdown-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition">Countdown</button>
+            <button id="mode-stopwatch-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition">Stopwatch</button>
+          </div>
+
+          <div class="relative w-56 h-56 mx-auto flex items-center justify-center mb-6">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="6" class="text-zinc-200 dark:text-zinc-800" />
+              <circle id="timer-ring-progress" cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="6"
+                stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="0"
+                class="text-emerald-600 dark:text-emerald-400 transition-all duration-500" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="timer-display" class="text-4xl sm:text-5xl font-mono font-semibold tracking-tight">25:00</span>
+              <span id="timer-status-text" class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Ready to focus</span>
+            </div>
+          </div>
+
+          <div id="timer-presets-row" class="flex flex-wrap items-center justify-center gap-2 mb-6">
+            <button type="button" data-mins="25" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-zinc-200 dark:border-zinc-700 hover:border-emerald-500 transition">25m</button>
+            <button type="button" data-mins="45" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-zinc-200 dark:border-zinc-700 hover:border-emerald-500 transition">45m</button>
+            <button type="button" data-mins="60" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-zinc-200 dark:border-zinc-700 hover:border-emerald-500 transition">60m</button>
+            <div class="flex items-center gap-1 ml-1">
+              <input id="custom-mins-input" type="number" min="1" max="180" value="40"
+                class="w-16 px-2 py-1.5 rounded-lg text-xs font-mono text-center bg-zinc-50 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-emerald-500" />
+              <button id="set-custom-mins-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-surface-800 hover:bg-zinc-200 dark:hover:bg-surface-700 transition">Set</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-3">
+            <button id="timer-start-btn" type="button"
+              class="px-7 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-sm flex items-center gap-2">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span id="timer-start-label">Start</span>
+            </button>
+            <button id="timer-reset-btn" type="button"
+              class="px-4 py-2.5 rounded-xl text-sm font-medium border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+              Reset
+            </button>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+            <span>Today's Focus: <strong id="daily-focus-total" class="text-zinc-800 dark:text-zinc-200">0m</strong></span>
+            <span>·</span>
+            <span id="timer-reset-countdown">Resets daily at 4:00 AM</span>
+          </div>
+        </div>
+
+        <!-- Relaxing Ambient Soundscapes -->
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="volume-2" class="w-4 h-4 text-emerald-500"></i>
+              <div>
+                <h3 class="text-sm font-semibold">Relaxing Focus Soundscapes</h3>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400">Synthesized live in-browser · Click any sound to play</p>
+              </div>
+            </div>
+            <div id="audio-wave" class="hidden items-end gap-0.5 h-4">
+              <span class="wave-bar w-1 h-full bg-emerald-500 rounded-full"></span>
+              <span class="wave-bar w-1 h-3/4 bg-emerald-500 rounded-full"></span>
+              <span class="wave-bar w-1 h-full bg-emerald-500 rounded-full"></span>
+              <span class="wave-bar w-1 h-2/3 bg-emerald-500 rounded-full"></span>
+            </div>
+          </div>
+
+          <div id="sound-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-4"></div>
+
+          <div class="flex items-center gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+            <button id="sound-mute-btn" type="button"
+              class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+              <i id="mute-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+            <input id="sound-volume-slider" type="range" min="0" max="100" value="45"
+              class="flex-1 accent-emerald-600 cursor-pointer" />
+            <span id="sound-volume-val" class="text-xs font-mono text-zinc-500 dark:text-zinc-400 w-9 text-right">45%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: REWARDS ==================== -->
+    <section id="view-rewards" class="tab-view hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+          <div class="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+            <span>ML Engineer Rank</span>
+            <span id="rank-xp-next" class="font-mono">0 / 350 XP</span>
+          </div>
+          <div id="rank-title" class="text-lg font-semibold mt-1">Level 1 · Gradient Apprentice</div>
+          <div class="h-1.5 rounded-full bg-zinc-100 dark:bg-surface-800 overflow-hidden mt-3">
+            <div id="rank-xp-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+          <div class="text-xs text-zinc-500 dark:text-zinc-400">Available Reward Coins</div>
+          <div class="flex items-center gap-2 mt-1">
+            <i data-lucide="coins" class="w-5 h-5 text-amber-500"></i>
+            <span id="rewards-coins-big" class="text-2xl font-mono font-bold">0</span>
+          </div>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-2">Concept +20 · Applied +35 · Lab +30 · Quiz +10</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+          <div class="text-xs text-zinc-500 dark:text-zinc-400">Focus Sessions Completed</div>
+          <div id="rewards-focus-count" class="text-2xl font-mono font-bold mt-1">0</div>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-2">+25 XP &amp; +20 Coins per finished session</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-semibold">Real-World Prize Shop</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Redeem Coins for guilt-free breaks or add your own custom milestones</p>
+          </div>
+          <button id="open-custom-prize-btn" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Custom Prize
+          </button>
+        </div>
+
+        <form id="custom-prize-form" class="hidden mb-5 p-4 rounded-xl bg-zinc-50 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-700 grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="prize-title-input" type="text" required placeholder="Prize name (e.g. Late-night cold coffee)"
+            class="sm:col-span-2 px-3 py-2 rounded-lg text-xs bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-emerald-500" />
+          <input id="prize-cost-input" type="number" required min="10" max="5000" value="100" placeholder="Coins"
+            class="px-3 py-2 rounded-lg text-xs font-mono bg-white dark:bg-surface-900 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-emerald-500" />
+          <button type="submit" class="px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">Save Prize</button>
+        </form>
+
+        <div id="prize-shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+          <h3 class="text-sm font-semibold mb-3.5">ML Milestone Badges</h3>
+          <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+          <h3 class="text-sm font-semibold mb-3.5">Claimed Prizes Log</h3>
+          <div id="redemption-log" class="space-y-2 text-xs text-zinc-500 dark:text-zinc-400"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: ML TOOLKIT ==================== -->
+    <section id="view-toolkit" class="tab-view hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+          <h2 class="text-base font-semibold mb-1">Loss Functions &amp; Evaluation Quick Guide</h2>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4">Know which objective and metric to defend in interviews.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="border-b border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400">
+                  <th class="py-2 pr-3 font-medium">Task</th>
+                  <th class="py-2 pr-3 font-medium">Loss</th>
+                  <th class="py-2 font-medium">Primary Metric</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800/70">
+                <tr><td class="py-2.5 pr-3 font-medium">Regression (outliers)</td><td class="py-2.5 pr-3 font-mono text-emerald-600 dark:text-emerald-400">Huber / L1</td><td class="py-2.5">MAE / RMSE</td></tr>
+                <tr><td class="py-2.5 pr-3 font-medium">Imbalanced Binary</td><td class="py-2.5 pr-3 font-mono text-emerald-600 dark:text-emerald-400">BCEWithLogits</td><td class="py-2.5">PR-AUC &amp; F1 (not Accuracy!)</td></tr>
+                <tr><td class="py-2.5 pr-3 font-medium">Multi-class / LLM</td><td class="py-2.5 pr-3 font-mono text-emerald-600 dark:text-emerald-400">CrossEntropy</td><td class="py-2.5">Macro-F1 / Perplexity</td></tr>
+                <tr><td class="py-2.5 pr-3 font-medium">Ranking / RAG</td><td class="py-2.5 pr-3 font-mono text-emerald-600 dark:text-emerald-400">InfoNCE / Pairwise</td><td class="py-2.5">MRR / Recall@K / NDCG@K</td></tr>
+                <tr><td class="py-2.5 pr-3 font-medium">High Bias (Underfit)</td><td class="py-2.5 pr-3 font-mono text-amber-600 dark:text-amber-400">Train &amp; Val high</td><td class="py-2.5">Add features, capacity, reduce λ</td></tr>
+                <tr><td class="py-2.5 pr-3 font-medium">High Variance (Overfit)</td><td class="py-2.5 pr-3 font-mono text-rose-500">Val &gt;&gt; Train</td><td class="py-2.5">More data, Dropout, Weight Decay</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+          <h2 class="text-base font-semibold mb-1">Production Python / PyTorch Patterns</h2>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4">Click any snippet to copy directly to your clipboard.</p>
+          <div id="ml-snippets-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5">
+        <h3 class="text-sm font-semibold mb-4">8-Phase ML Mastery Overview</h3>
+        <div id="phase-overview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sync Modal -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 p-5 shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="sync-modal-title" class="text-sm font-semibold">Import / Export Progress</h3>
+        <button id="close-sync-modal" type="button" class="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-surface-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="sync-modal-desc" class="text-xs text-zinc-500 dark:text-zinc-400 mb-3"></p>
+      <textarea id="sync-textarea" rows="6" class="w-full p-3 rounded-xl text-xs font-mono bg-zinc-50 dark:bg-surface-850 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-emerald-500"></textarea>
+      <div class="flex justify-end gap-2 mt-3">
+        <button id="sync-copy-btn" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition">Copy JSON</button>
+        <button id="sync-apply-btn" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition">Restore Progress</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ==================== CONSTANTS & 4:00 AM ROLLOVER ====================
+const DAY_ROLLOVER_HOUR = 4; // Both day boundary and timer reset at 4:00 AM local time
+const STORAGE_KEY = "ajit_ml_cadence_v1";
+
+// ==================== HIGH-IMPACT ML & ENGINEERING QUOTES ====================
+const QUOTES = [
+  { text: "What I cannot create, I do not understand.", author: "Richard Feynman" },
+  { text: "A neural network is a leaky abstraction — understand backprop from scratch so you can debug it when it silently fails.", author: "Andrej Karpathy (paraphrased)" },
+  { text: "All models are wrong, but some are useful.", author: "George E. P. Box" },
+  { text: "In God we trust. All others must bring data — and a clean validation split.", author: "W. Edwards Deming (adapted)" },
+  { text: "If you torture the data long enough, it will confess to anything. Always guard against leakage.", author: "Ronald Coase" },
+  { text: "Applied machine learning is basically feature engineering and error analysis.", author: "Andrew Ng" },
+  { text: "The most dangerous bug in ML is one that doesn't crash — it just lowers your validation AUC by 5%.", author: "ML Engineering Maxim" },
+  { text: "You do not rise to the level of your goals. You fall to the level of your systems.", author: "James Clear" },
+  { text: "Information is the resolution of uncertainty.", author: "Claude Shannon" },
+  { text: "No strict deadlines needed — just refuse to break the chain of showing up every single day.", author: "Everyday Progress Rule" },
+  { text: "Don't start with a Transformer when a 20-line Logistic Regression baseline hasn't been measured yet.", author: "Production ML Rule #1" },
+  { text: "Deep work is the superpower of the 21st century. Guard your focus block ruthlessly.", author: "Cal Newport" },
+  { text: "We suffer more often in imagination than in reality. Open the notebook and run cell 1.", author: "Seneca" },
+  { text: "Understanding the loss landscape matters more than memorizing library APIs.", author: "Geoffrey Hinton (paraphrased)" },
+  { text: "Every production ML system is 10% modeling and 90% data pipelines, evals, and serving latency.", author: "MLOps Reality" },
+  { text: "Consistency compounds like gradient updates: small daily steps beat sporadic giant leaps that diverge.", author: "Optimization Maxim" }
+];
+
+// ==================== 8-PHASE, 32-MODULE SELF-PACED ML ROADMAP ====================
+// Every module has: Verified YouTube link, Conceptual Track, and Applied Track.
+const ML_PHASES = [
+  {
+    id: 1,
+    title: "Math Foundations for ML",
+    desc: "Build geometric intuition for vectors, gradients, probability, and optimization — no dry rote memorization.",
+    modules: [
+      {
+        id: "m1_1", title: "Linear Algebra: Vectors, Matrices & Transformations",
+        ytTitle: "3Blue1Brown · Linear Transformations & Matrices",
+        ytUrl: "https://www.youtube.com/watch?v=kYB8IZa5AuE",
+        concept: "Understand dot products as projections, matrix multiplication as space transformation, rank, and eigenvalues/SVD.",
+        applied: "Implement matrix multiply, cosine similarity, and SVD image compression using pure NumPy (no sklearn)."
+      },
+      {
+        id: "m1_2", title: "3D Transformations, Determinants & Eigen Intuition",
+        ytTitle: "3Blue1Brown · 3D Linear Transformations",
+        ytUrl: "https://www.youtube.com/watch?v=rHLEWRxRGiM",
+        concept: "Grasp determinants (volume scaling), eigenvectors (invariant directions used in PCA), and positive-definite covariance matrices.",
+        applied: "Compute covariance matrix and top-2 eigenvectors of Iris dataset in NumPy and project to 2D."
+      },
+      {
+        id: "m1_3", title: "Multivariable Calculus, Chain Rule & Gradients",
+        ytTitle: "Karpathy · Derivatives & Backprop (micrograd)",
+        ytUrl: "https://youtu.be/VMj-3S1tku0",
+        concept: "Master partial derivatives, Jacobians, the chain rule on computational graphs, and why gradients point steepest uphill.",
+        applied: "Write a 20-line numerical gradient checker (f(x+h)-f(x-h))/2h to verify analytical derivatives."
+      },
+      {
+        id: "m1_4", title: "Probability, Bayes' Theorem & MLE vs MAP",
+        ytTitle: "StatQuest · Linear Regression & Statistical Inference",
+        ytUrl: "https://www.youtube.com/watch?v=7ArmBVF2dCs",
+        concept: "Connect Maximum Likelihood Estimation (MLE) to Cross-Entropy/MSE loss, and MAP estimation to L2/L1 regularization.",
+        applied: "Simulate coin-flip Bayes updating in Python and show how Gaussian prior produces Ridge (L2) penalty."
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "Python Data Stack & Feature Engineering",
+    desc: "Turn messy real-world datasets into leak-free, vectorized feature pipelines.",
+    modules: [
+      {
+        id: "m2_1", title: "NumPy Vectorization & Broadcasting",
+        ytTitle: "freeCodeCamp · ML with Python & Scikit-Learn Course",
+        ytUrl: "https://www.youtube.com/watch?v=hDKCxebp88A",
+        concept: "Replace Python for-loops with C-speed vectorized array ops, broadcasting rules, and memory views vs copies.",
+        applied: "Compute pairwise Euclidean distance matrix for 1,000 points using broadcasting — benchmark vs nested loops."
+      },
+      {
+        id: "m2_2", title: "Pandas Data Wrangling & Time-Series Splits",
+        ytTitle: "freeCodeCamp · Scikit-Learn & Python Data Pipeline",
+        ytUrl: "https://www.youtube.com/watch?v=pqNCD_5r0IU",
+        concept: "Master groupby aggregations, missing-value semantics (MCAR/MAR/MNAR), and why random splits leak future data in time-series.",
+        applied: "Clean a tabular dataset with missing values, skewed targets, and timestamps using a reproducible Pandas script."
+      },
+      {
+        id: "m2_3", title: "Feature Engineering, Encoding & Scaling",
+        ytTitle: "freeCodeCamp · Approach ML Projects (Lesson 4)",
+        ytUrl: "https://www.youtube.com/watch?v=hDKCxebp88A",
+        concept: "Know when to use One-Hot vs Target Encoding, StandardScaler vs RobustScaler, and log-transforms for heavy-tailed features.",
+        applied: "Build a ColumnTransformer + Pipeline that handles numeric imputation/scaling and categorical encoding cleanly."
+      },
+      {
+        id: "m2_4", title: "Data Leakage & Cross-Validation Discipline",
+        ytTitle: "StatQuest · ROC, AUC & Validation Strategy",
+        ytUrl: "https://youtu.be/xugjARegisk",
+        concept: "Spot subtle target leakage (fitting scalers/imputers before train/val split), StratifiedKFold, and GroupKFold.",
+        applied: "Intentionally trigger scaler leakage vs leak-free Pipeline in StratifiedKFold and measure the inflated score gap."
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "Classical Machine Learning Mastery",
+    desc: "Master the tabular ML workhorses that still win 80% of real-world industry & fintech problems.",
+    modules: [
+      {
+        id: "m3_1", title: "Linear, Ridge (L2) & Lasso (L1) Regression",
+        ytTitle: "StatQuest · Linear Regression Clearly Explained",
+        ytUrl: "https://www.youtube.com/watch?v=7ArmBVF2dCs",
+        concept: "Understand closed-form Normal Equation vs Gradient Descent, bias-variance tradeoff, and why L1 induces sparsity.",
+        applied: "Implement Linear Regression with L2 regularization from scratch in NumPy and compare weights against sklearn Ridge."
+      },
+      {
+        id: "m3_2", title: "Logistic Regression & Classification Thresholds",
+        ytTitle: "StatQuest · Logistic Regression",
+        ytUrl: "https://www.youtube.com/watch?v=yIYKR4sgzI8",
+        concept: "Derive sigmoid log-odds, Binary Cross-Entropy loss, and how decision thresholds trade Precision for Recall.",
+        applied: "Train Logistic Regression on an imbalanced fraud dataset; tune probability threshold to hit >= 90% Recall."
+      },
+      {
+        id: "m3_3", title: "Decision Trees & Random Forests (Bagging)",
+        ytTitle: "StatQuest · Decision & Classification Trees",
+        ytUrl: "https://www.youtube.com/watch?v=_L39rN6gz7Y",
+        concept: "Master Gini Impurity vs Entropy splits, pruning, and how Random Forest bootstrap + feature subsampling reduces variance.",
+        applied: "Visualize feature importances (MDI vs Permutation Importance) on a tabular dataset and diagnose overfitting depth."
+      },
+      {
+        id: "m3_4", title: "Gradient Boosting, XGBoost & LightGBM",
+        ytTitle: "StatQuest · Gradient Boost Part 1 & Part 3",
+        ytUrl: "https://www.youtube.com/watch?v=3CC4N4z3GJc",
+        concept: "Understand sequential residual fitting, learning rate shrinkage, second-order Newton steps in XGBoost, and early stopping.",
+        applied: "Train XGBoost/HistGradientBoosting with early stopping and hyperparameter tuning (max_depth, lr, subsample)."
+      },
+      {
+        id: "m3_5", title: "Unsupervised Learning: K-Means & PCA",
+        ytTitle: "StatQuest · PCA Concepts & Code",
+        ytUrl: "https://www.youtube.com/watch?v=euwIxfkAJMU",
+        concept: "Grasp K-Means++ initialization, Silhouette score, and PCA variance maximization via SVD.",
+        applied: "Cluster customer/job profiles with K-Means and visualize clusters in 2D using PCA + explained variance ratio."
+      },
+      {
+        id: "m3_6", title: "Evaluation Metrics: ROC-AUC, PR-AUC & Calibration",
+        ytTitle: "StatQuest · ROC and AUC Clearly Explained",
+        ytUrl: "https://youtu.be/xugjARegisk",
+        concept: "Know why ROC-AUC misleads on 0.1% positive-rate datasets (use PR-AUC instead), F-beta, and probability calibration.",
+        applied: "Plot ROC vs Precision-Recall curves and confusion matrix for a 1:50 imbalanced binary classifier."
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "Deep Learning & PyTorch Foundations",
+    desc: "Go from scalar autograd to clean, device-agnostic PyTorch training loops and vision models.",
+    modules: [
+      {
+        id: "m4_1", title: "Neural Networks & Backpropagation from Scratch",
+        ytTitle: "3Blue1Brown · But What Is a Neural Network?",
+        ytUrl: "https://youtu.be/aircAruvnKk",
+        concept: "Understand universal approximation, non-linear activations (ReLU, GELU, SiLU), and exact backward gradient flow.",
+        applied: "Build Karpathy's micrograd scalar autograd engine + 2-layer MLP to classify moons dataset in pure Python."
+      },
+      {
+        id: "m4_2", title: "PyTorch Tensors, nn.Module & Training Loops",
+        ytTitle: "Daniel Bourke · PyTorch for Deep Learning Full Course",
+        ytUrl: "https://www.youtube.com/watch?v=V_xro1bcAuA",
+        concept: "Master tensor shapes, autograd graph lifecycle (zero_grad -> backward -> step), and model.train() vs model.eval().",
+        applied: "Write a clean PyTorch Dataset, DataLoader, and modular train/val loop with torch.inference_mode()."
+      },
+      {
+        id: "m4_3", title: "Optimization: AdamW, BatchNorm, LayerNorm & Dropout",
+        ytTitle: "Karpathy · Activations, Gradients & BatchNorm (makemore)",
+        ytUrl: "https://www.youtube.com/watch?v=PaCmpygFfXo",
+        concept: "Diagnose vanishing/exploding gradients, He/Kaiming init, AdamW decoupled weight decay, and cosine LR warmup.",
+        applied: "Compare SGD vs AdamW + CosineAnnealingLR on an MLP and log activation histograms to verify healthy gradients."
+      },
+      {
+        id: "m4_4", title: "CNNs, ResNets & Transfer Learning",
+        ytTitle: "Daniel Bourke · PyTorch Vision & Transfer Learning",
+        ytUrl: "https://www.youtube.com/watch?v=V_xro1bcAuA",
+        concept: "Understand receptive fields, stride/padding math, skip connections (ResNet), and freezing vs fine-tuning backbones.",
+        applied: "Fine-tune a pretrained ResNet18/ConvNeXt on a custom image dataset with data augmentation and mixed precision."
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "Sequences, Attention & Transformers",
+    desc: "Understand every matrix multiplication inside modern LLMs and GPT architectures.",
+    modules: [
+      {
+        id: "m5_1", title: "Autoregressive Language Modeling & Embeddings",
+        ytTitle: "Karpathy · Building makemore (Language Modeling)",
+        ytUrl: "https://www.youtube.com/watch?v=PaCmpygFfXo",
+        concept: "Learn next-token prediction, lookup embedding tables, negative log-likelihood / perplexity, and temperature sampling.",
+        applied: "Train a character-level bigram + MLP name generator in PyTorch and experiment with temperature & top-k sampling."
+      },
+      {
+        id: "m5_2", title: "Self-Attention, Q/K/V & 1/√d_k Scaling",
+        ytTitle: "3Blue1Brown · Attention in Transformers Step-by-Step",
+        ytUrl: "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+        concept: "Derive scaled dot-product attention, why dividing by √d_k prevents softmax saturation, and causal masking.",
+        applied: "Implement Multi-Head Causal Self-Attention from scratch in PyTorch and verify output tensor shapes (B, T, C)."
+      },
+      {
+        id: "m5_3", title: "Full Transformer Block, Pre-LN & Positional Encodings",
+        ytTitle: "Transformers Step-by-Step (Attention Is All You Need)",
+        ytUrl: "https://www.youtube.com/watch?v=avjX3QrYkls",
+        concept: "Understand residual highways, Pre-LayerNorm vs Post-LayerNorm, RoPE positional embeddings, and KV-cache inference.",
+        applied: "Assemble a mini-GPT (4 blocks) in PyTorch and overfit/generate coherent text on Tiny Shakespeare."
+      },
+      {
+        id: "m5_4", title: "Tokenization & Byte-Pair Encoding (BPE)",
+        ytTitle: "Karpathy · Let's Build the GPT Tokenizer",
+        ytUrl: "https://www.youtube.com/watch?v=zduSFxRajkE",
+        concept: "Understand why LLMs struggle with character spelling/arithmetic due to BPE merges and UTF-8 byte fallback.",
+        applied: "Implement a 50-line BPE tokenizer (train, encode, decode) in Python and inspect compression ratio."
+      }
+    ]
+  },
+  {
+    id: 6,
+    title: "Modern LLMs, RAG & Fine-Tuning",
+    desc: "Build production AI applications: RAG pipelines, hybrid retrieval, LoRA fine-tuning, and evals.",
+    modules: [
+      {
+        id: "m6_1", title: "LLM Lifecycle: Pre-training, SFT, DPO & RLHF",
+        ytTitle: "Karpathy · Reproduce GPT-2 & LLM Training",
+        ytUrl: "https://www.youtube.com/watch?v=l8pRSuU81PU",
+        concept: "Trace how a raw base model becomes an assistant: Pre-training -> Supervised Fine-Tuning -> Preference Optimization (DPO/RLHF).",
+        applied: "Write a structured prompt + eval harness comparing zero-shot vs few-shot + JSON schema outputs."
+      },
+      {
+        id: "m6_2", title: "Embeddings, Cosine Similarity & Vector DBs (HNSW)",
+        ytTitle: "freeCodeCamp · RAG & Vector Databases Crash Course",
+        ytUrl: "https://www.youtube.com/watch?v=I7_WXKhyGms",
+        concept: "Understand bi-encoders vs cross-encoder rerankers, HNSW approximate nearest neighbor graphs, and recall/latency tradeoffs.",
+        applied: "Index 500 documents with sentence-transformers + FAISS/Chroma and measure Recall@5 vs BM25 keyword search."
+      },
+      {
+        id: "m6_3", title: "Production RAG: Chunking, Hybrid Search & Reranking",
+        ytTitle: "freeCodeCamp · RAG & MCP Hands-On Crash Course",
+        ytUrl: "https://www.youtube.com/watch?v=I7_WXKhyGms",
+        concept: "Master semantic/recursive chunking, Reciprocal Rank Fusion (BM25 + Dense), citation grounding, and faithfulness evals.",
+        applied: "Build a hybrid RAG pipeline with chunk overlap, top-k reranking, and automated faithfulness/context-precision checks."
+      },
+      {
+        id: "m6_4", title: "Parameter-Efficient Fine-Tuning: LoRA & QLoRA",
+        ytTitle: "RAG or Fine-Tune? Customizing LLMs with LoRA",
+        ytUrl: "https://www.youtube.com/watch?v=jZ2VErE-wIQ",
+        concept: "Know when to choose RAG vs Fine-Tuning, how low-rank adapters (ΔW = B·A) cut trainable params by 99%, and 4-bit NF4 quantization.",
+        applied: "Fine-tune a small open-weight LLM with PEFT/LoRA on a curated instruction JSONL dataset and evaluate before/after."
+      }
+    ]
+  },
+  {
+    id: 7,
+    title: "MLOps, FastAPI Serving & Monitoring",
+    desc: "Bridge the gap from Jupyter notebooks to reliable, low-latency production services.",
+    modules: [
+      {
+        id: "m7_1", title: "Experiment Tracking, Seeding & Data Versioning",
+        ytTitle: "freeCodeCamp · End-to-End ML Engineering Workflow",
+        ytUrl: "https://www.youtube.com/watch?v=hDKCxebp88A",
+        concept: "Guarantee reproducibility: deterministic seeds, artifact registries (MLflow/W&B), and config-driven training runs.",
+        applied: "Refactor a notebook into modular src/ (data.py, train.py, eval.py) logging metrics & model artifacts automatically."
+      },
+      {
+        id: "m7_2", title: "Model Serving with FastAPI, Pydantic & Docker",
+        ytTitle: "freeCodeCamp · Building Integrated AI Systems",
+        ytUrl: "https://www.youtube.com/watch?v=I7_WXKhyGms",
+        concept: "Load models once at startup (lifespan), validate payloads with Pydantic, batch inference, and containerize cleanly.",
+        applied: "Wrap a trained Scikit-Learn or PyTorch model in a FastAPI /predict endpoint with healthcheck, latency logging & Dockerfile."
+      },
+      {
+        id: "m7_3", title: "Inference Optimization: ONNX, Quantization & Batching",
+        ytTitle: "Karpathy · GPT-2 Throughput & Optimization",
+        ytUrl: "https://www.youtube.com/watch?v=l8pRSuU81PU",
+        concept: "Understand FP16/BF16/INT8 quantization, ONNX Runtime graph fusion, and p95 latency vs throughput tradeoffs.",
+        applied: "Export a PyTorch model to ONNX, apply dynamic INT8 quantization, and benchmark CPU latency speedup."
+      },
+      {
+        id: "m7_4", title: "Data Drift, Concept Drift & Shadow Deployments",
+        ytTitle: "StatQuest · Gradient Boost & Model Evaluation",
+        ytUrl: "https://www.youtube.com/watch?v=jxuNLH5dXCs",
+        concept: "Distinguish covariate shift vs concept drift, PSI/KS drift tests, canary rollouts, and online A/B guardrails.",
+        applied: "Write a Python monitoring check computing Population Stability Index (PSI) on incoming feature distributions."
+      }
+    ]
+  },
+  {
+    id: 8,
+    title: "ML System Design & Applied Capstones",
+    desc: "Synthesize everything into interview-winning system designs and deployable portfolio projects.",
+    modules: [
+      {
+        id: "m8_1", title: "Two-Stage Recommendation & Ranking Systems",
+        ytTitle: "freeCodeCamp · Vector Search & Retrieval Scaling",
+        ytUrl: "https://www.youtube.com/watch?v=I7_WXKhyGms",
+        concept: "Master Candidate Generation (Two-Tower ANN) -> Ranking (GBDT/Deep) -> Re-ranking (diversity/business rules) + cold-start.",
+        applied: "Write a 1-page ML System Design doc for a Job/Course Recommender (like Rozgar Mitra) with offline & online metrics."
+      },
+      {
+        id: "m8_2", title: "Real-Time Fraud & Anomaly Detection Architecture",
+        ytTitle: "StatQuest · ROC-AUC & Imbalanced Classification",
+        ytUrl: "https://youtu.be/xugjARegisk",
+        concept: "Design ultra-low-latency feature stores (rolling velocity features), delayed labels, and precision/recall cost matrices.",
+        applied: "Design and simulate a real-time scoring pipeline handling 1:500 class imbalance with cost-sensitive thresholding."
+      },
+      {
+        id: "m8_3", title: "Capstone 1: End-to-End Production RAG + FastAPI App",
+        ytTitle: "freeCodeCamp · RAG & MCP Crash Course",
+        ytUrl: "https://www.youtube.com/watch?v=I7_WXKhyGms",
+        concept: "Combine document ingestion, hybrid retrieval, streaming FastAPI backend, citation verification, and eval dashboard.",
+        applied: "Ship a full-stack RAG app (FastAPI + React) with evaluation metrics (Recall@5, faithfulness, p95 latency) in README."
+      },
+      {
+        id: "m8_4", title: "ML Interview Mock: Math, Debugging & Tradeoffs",
+        ytTitle: "RAG or Fine-Tune? Tradeoffs & System Decisions",
+        ytUrl: "https://www.youtube.com/watch?v=jZ2VErE-wIQ",
+        concept: "Practice structured ML design framing: Clarify -> Metrics -> Data -> Baseline -> Iteration -> Serving -> Monitoring.",
+        applied: "Run a 45-min timed mock in Focus Mode explaining one end-to-end project architecture & failure modes aloud."
+      }
+    ]
+  }
+];
+
+const ALL_MODULES = [];
+ML_PHASES.forEach(ph => ph.modules.forEach(m => ALL_MODULES.push({ ...m, phaseId: ph.id, phaseTitle: ph.title })));
+
+// ==================== IN-APP CONCEPTUAL QUIZ (20 QUESTIONS) ====================
+const CONCEPTUAL_QUIZ = [
+  { id: "q1", phase: 1, q: "Why does maximizing the log-likelihood of a Gaussian model with constant variance equal minimizing MSE?", options: ["Because taking -log of exp(-(y-ŷ)²/2σ²) isolates the squared error term", "Because Gaussian distributions are always uniform", "Because MSE ignores outliers automatically", "Because log-likelihood is strictly non-convex"], ans: 0, exp: "In a Gaussian N(ŷ, σ²), the negative log-likelihood is (y - ŷ)² / (2σ²) + const. Minimizing NLL with respect to weights is mathematically identical to minimizing Mean Squared Error." },
+  { id: "q2", phase: 1, q: "In PCA, what do the eigenvectors and eigenvalues of the centered covariance matrix represent?", options: ["Training labels and loss values", "Principal directions of orthogonal variance and the amount of variance along each", "Gradient magnitudes and learning rates", "Cluster centroids and cluster sizes"], ans: 1, exp: "Each eigenvector defines a principal component axis, and its corresponding eigenvalue equals the variance of the data projected onto that axis." },
+  { id: "q3", phase: 1, q: "What geometric property makes L1 regularization (Lasso) produce exact zeros in weights, unlike L2 (Ridge)?", options: ["L1 has a larger learning rate", "L1's diamond-shaped constraint region has sharp corners on the coordinate axes", "L2 is non-differentiable everywhere", "L1 only applies to bias terms"], ans: 1, exp: "The L1 norm ball is a diamond (polytope) whose vertices lie on the axes; loss contours are far more likely to intersect a corner where one or more weights are exactly 0." },
+  { id: "q4", phase: 2, q: "You fit StandardScaler() on the full dataset X before calling train_test_split(). What problem does this cause?", options: ["Underfitting due to smaller variance", "Data leakage — validation mean/std leaks into training scaling", "It makes training slower on GPUs", "No issue since scaling is linear"], ans: 1, exp: "Computing mean/std on the entire dataset leaks test distribution statistics into training. Always wrap scalers inside a scikit-learn Pipeline fit ONLY on train folds." },
+  { id: "q5", phase: 2, q: "For a forecasting dataset with daily sales over 3 years, which validation strategy is correct?", options: ["Random 5-fold cross-validation", "Shuffled 80/20 split", "Expanding or rolling time-based split (TimeSeriesSplit)", "Leave-One-Out CV"], ans: 2, exp: "Random splits let the model train on future days to predict past days (temporal leakage). Always train on past and validate strictly on future windows." },
+  { id: "q6", phase: 3, q: "On a fraud dataset where only 0.2% of transactions are fraudulent, why is PR-AUC preferred over ROC-AUC?", options: ["ROC-AUC cannot be computed for binary tasks", "ROC-AUC rewards huge True Negatives, masking poor Precision on the rare positive class", "PR-AUC is always higher than ROC-AUC", "ROC-AUC ignores Recall"], ans: 1, exp: "Because FPR = FP / (FP + TN), a massive number of True Negatives keeps FPR tiny even when False Positives swamp True Positives. Precision-Recall AUC directly reflects positive-class quality." },
+  { id: "q7", phase: 3, q: "How does Gradient Boosting fundamentally differ from Random Forest in reducing error?", options: ["Random Forest reduces bias; Gradient Boosting only reduces variance", "Random Forest averages independent deep trees (reduces variance); Gradient Boosting fits shallow trees sequentially on residuals (reduces bias)", "Both train trees identically in parallel", "Gradient Boosting does not use decision trees"], ans: 1, exp: "Bagging (Random Forest) averages decorrelated high-variance trees to slash variance. Boosting builds weak learners sequentially to correct prior errors, primarily driving down bias." },
+  { id: "q8", phase: 3, q: "Why should Logistic Regression use Binary Cross-Entropy instead of MSE as its loss function?", options: ["MSE is undefined for probabilities", "MSE with sigmoid creates a non-convex loss with flat vanishing-gradient regions", "Cross-Entropy has no derivatives", "MSE cannot run in Python"], ans: 1, exp: "Composing MSE with the sigmoid function yields a non-convex surface and multiplies gradients by σ'(z), causing sluggish learning when confident predictions are wrong. BCE is convex and cancels σ'(z)." },
+  { id: "q9", phase: 4, q: "What happens if you forget to call optimizer.zero_grad() inside a PyTorch training loop?", options: ["PyTorch raises a RuntimeError immediately", "Gradients accumulate across batches by default, corrupting updates", "Weights freeze at zero", "Loss becomes NaN on batch 1"], ans: 1, exp: "PyTorch intentionally accumulates gradients into param.grad (useful for gradient accumulation). Forgetting zero_grad() adds previous batch gradients into the current step." },
+  { id: "q10", phase: 4, q: "Why must you call model.eval() before running validation/inference in PyTorch?", options: ["It automatically converts weights to FP16", "It disables Dropout and switches BatchNorm to use running stats instead of batch stats", "It deletes the optimizer from GPU memory", "It disables matrix multiplication"], ans: 1, exp: "In eval() mode, Dropout becomes an identity pass and BatchNorm uses tracked population mean/variance so single-sample inference is deterministic." },
+  { id: "q11", phase: 4, q: "Why do deep networks with skip connections (ResNets) train far more easily than plain deep networks?", options: ["They remove all non-linearities", "Residual paths create an unimpeded gradient highway (∂(x+F(x))/∂x = 1 + ∂F/∂x) preventing vanishing gradients", "They require zero weight initialization", "They halve the input resolution"], ans: 1, exp: "The additive identity shortcut ensures gradients can flow directly backward through the '+1' term without shrinking exponentially across dozens of layers." },
+  { id: "q12", phase: 5, q: "In Scaled Dot-Product Attention, why do we divide QKᵀ by √d_k before Softmax?", options: ["To reduce memory footprint", "Because dot-product variance grows proportionally to d_k, pushing Softmax into flat zero-gradient regions", "To make the matrix symmetric", "To convert tokens into integers"], ans: 1, exp: "If entries of q and k have unit variance, their dot product has variance d_k. Dividing by √d_k restores unit variance so Softmax stays smooth and gradients don't vanish." },
+  { id: "q13", phase: 5, q: "What is the time & memory complexity of standard Self-Attention with respect to sequence length N?", options: ["O(N)", "O(N log N)", "O(N²)", "O(1)"], ans: 2, exp: "Computing pairwise scores between all N queries and N keys produces an N×N attention matrix, giving O(N²) complexity in sequence length." },
+  { id: "q14", phase: 5, q: "What does a KV-cache optimize during autoregressive LLM text generation?", options: ["Training convergence speed", "Avoids recomputing Key and Value projections for all past tokens at every generated step", "Reduces vocabulary size", "Replaces positional encodings"], ans: 1, exp: "During decoding, previous tokens' K and V vectors never change. Caching them turns each new token generation from O(T²) recomputation into O(T) attention lookup." },
+  { id: "q15", phase: 6, q: "When should you choose RAG over Fine-Tuning (LoRA) for a business LLM application?", options: ["When you need to inject frequently changing facts/documents with verifiable citations", "When you only want to change the model's writing style", "When you have zero documents", "RAG and Fine-Tuning cannot be combined"], ans: 0, exp: "RAG excels at dynamic, verifiable external knowledge (instant updates, citations). Fine-tuning excels at teaching consistent format, domain tone, or specialized reasoning style." },
+  { id: "q16", phase: 6, q: "How does LoRA (Low-Rank Adaptation) drastically reduce fine-tuning memory?", options: ["It deletes half the transformer layers", "It freezes base weights W and trains two tiny rank-r matrices B·A (where r << d) added to W", "It only trains the tokenizer", "It runs without backpropagation"], ans: 1, exp: "Instead of updating a full d×d matrix (and storing Adam states for all d² params), LoRA optimizes W + B·A with only 2·d·r trainable parameters." },
+  { id: "q17", phase: 6, q: "Why does Hybrid Search (BM25 + Dense Embeddings + Reranker) outperform pure vector search in RAG?", options: ["BM25 captures exact IDs/acronyms/rare terms that dense embeddings blur, while embeddings capture semantic meaning", "Dense embeddings don't work on English text", "BM25 requires a GPU", "Hybrid search removes the need for chunking"], ans: 0, exp: "Vector search can miss exact error codes, product SKUs, or rare names; combining sparse lexical BM25 with dense semantic retrieval via RRF + cross-encoder reranking maximizes Recall@K." },
+  { id: "q18", phase: 7, q: "In a FastAPI ML inference service, where should you load the model weights?", options: ["Inside the @app.post('/predict') handler on every request", "Once during application startup (FastAPI lifespan context), keeping it in memory", "Inside a Pydantic BaseModel validator", "In a separate cron job every minute"], ans: 1, exp: "Loading gigabytes of weights per request destroys latency and OOMs workers. Load once in FastAPI's lifespan startup hook and reuse the loaded model across requests." },
+  { id: "q19", phase: 7, q: "What is the difference between Data (Covariate) Drift and Concept Drift?", options: ["Data drift changes P(X) (input distribution); Concept drift changes P(Y|X) (relationship between inputs and target)", "They are identical terms", "Concept drift only happens in NLP", "Data drift always improves accuracy"], ans: 0, exp: "Covariate shift means incoming features shift (e.g., new user demographic), while concept drift means the underlying ground-truth mapping changes (e.g., fraudsters changing tactics)." },
+  { id: "q20", phase: 8, q: "Why do large-scale recommendation systems (YouTube, LinkedIn, Jobs) use a 2-stage Retrieval + Ranking architecture?", options: ["Because a single model cannot output probabilities", "Scoring millions of items with a heavy deep ranker exceeds latency budgets; fast ANN retrieval narrows millions to ~500 candidates first", "Retrieval models don't need training data", "Ranking models only run offline"], ans: 1, exp: "Two-tower ANN retrieval fetches top-K candidates in milliseconds from millions of items; then a feature-rich ranker scores only those ~500 candidates within the ~100ms SLA." }
+];
+
+// ==================== IN-APP APPLIED CODING & DEBUGGING LABS (10 LABS) ====================
+const APPLIED_LABS = [
+  {
+    id: "lab1", phase: 1, title: "Vectorized Gradient Descent for Linear Regression (NumPy)",
+    task: "Implement batch gradient descent for y = Xw + b in pure NumPy without any Python loops over samples.",
+    starter: `import numpy as np\n\ndef fit_linear_gd(X, y, lr=0.05, epochs=500):\n    n, d = X.shape\n    w = np.zeros(d)\n    b = 0.0\n    # TODO: compute y_hat, dw, db and update w, b\n    return w, b`,
+    checks: [
+      "Compute predictions vectorized via X @ w + b",
+      "Divide gradient by n (2/n * X.T @ (y_hat - y)) so lr is batch-size independent",
+      "Verify MSE decreases monotonically across epochs"
+    ],
+    solution: `import numpy as np\n\ndef fit_linear_gd(X, y, lr=0.05, epochs=500):\n    n, d = X.shape\n    w = np.zeros(d)\n    b = 0.0\n    for _ in range(epochs):\n        err = (X @ w + b) - y\n        w -= lr * (2.0 / n) * (X.T @ err)\n        b -= lr * (2.0 / n) * np.sum(err)\n    return w, b`
+  },
+  {
+    id: "lab2", phase: 2, title: "Fix Data Leakage with a Scikit-Learn Pipeline",
+    task: "The buggy snippet below leaks validation statistics. Refactor it using ColumnTransformer + Pipeline + StratifiedKFold.",
+    starter: `# BUGGY CODE:\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(X)  # LEAKAGE!\nX_tr, X_val, y_tr, y_val = train_test_split(X_scaled, y, test_size=0.2)`,
+    checks: [
+      "Split raw X, y FIRST before any preprocessing",
+      "Wrap SimpleImputer + StandardScaler inside a Pipeline with the classifier",
+      "Evaluate using StratifiedKFold + cross_val_score on raw X, y"
+    ],
+    solution: `from sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\n\npipe = Pipeline([\n    ("impute", SimpleImputer(strategy="median")),\n    ("scale", StandardScaler()),\n    ("clf", LogisticRegression(max_iter=1000))\n])\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nscores = cross_val_score(pipe, X, y, cv=cv, scoring="average_precision")`
+  },
+  {
+    id: "lab3", phase: 3, title: "Imbalanced Threshold Tuning for Fraud / High-Recall Tasks",
+    task: "Given predicted probabilities y_prob, find the highest probability threshold that achieves at least 90% Recall while maximizing Precision.",
+    starter: `from sklearn.metrics import precision_recall_curve\nimport numpy as np\n\ndef best_threshold_for_recall(y_true, y_prob, min_recall=0.90):\n    # TODO: use precision_recall_curve and filter recall >= min_recall\n    pass`,
+    checks: [
+      "Use precision_recall_curve(y_true, y_prob)",
+      "Align array length (thresholds has length len(precision) - 1)",
+      "Pick threshold maximizing precision among candidates with recall >= min_recall"
+    ],
+    solution: `from sklearn.metrics import precision_recall_curve\nimport numpy as np\n\ndef best_threshold_for_recall(y_true, y_prob, min_recall=0.90):\n    prec, rec, thr = precision_recall_curve(y_true, y_prob)\n    valid = np.where(rec[:-1] >= min_recall)[0]\n    best_idx = valid[np.argmax(prec[valid])]\n    return float(thr[best_idx]), float(prec[best_idx]), float(rec[best_idx])`
+  },
+  {
+    id: "lab4", phase: 4, title: "Numerically Stable Softmax & Cross-Entropy in NumPy",
+    task: "Naive np.exp(logits) overflows to inf for logits like [1000, 1001]. Implement numerically stable row-wise Softmax.",
+    starter: `import numpy as np\n\ndef stable_softmax(logits):\n    # logits shape: (batch_size, num_classes)\n    # TODO: subtract row max before exp\n    pass`,
+    checks: [
+      "Subtract np.max(logits, axis=-1, keepdims=True) before exponentiating",
+      "Preserve 2D broadcasting with keepdims=True",
+      "Verify each row sums to 1.0 even for logits=[1000, 1001, 999]"
+    ],
+    solution: `import numpy as np\n\ndef stable_softmax(logits):\n    shifted = logits - np.max(logits, axis=-1, keepdims=True)\n    exps = np.exp(shifted)\n    return exps / np.sum(exps, axis=-1, keepdims=True)`
+  },
+  {
+    id: "lab5", phase: 4, title: "PyTorch Training Loop Bug Hunt (3 Classic Bugs)",
+    task: "Find and fix the 3 silent bugs in this PyTorch train/eval loop.",
+    starter: `for x, y in train_loader:\n    preds = model(x)\n    loss = criterion(preds, y)\n    loss.backward()\n    optimizer.step()  # Bug 1: missing zero_grad!\n\n# Bug 2 & 3 during validation:\nfor x, y in val_loader:\n    val_loss += criterion(model(x), y).item()`,
+    checks: [
+      "Call optimizer.zero_grad(set_to_none=True) before backward()",
+      "Set model.train() for train loop and model.eval() for val loop",
+      "Wrap validation loop inside with torch.inference_mode(): to save memory"
+    ],
+    solution: `model.train()\nfor x, y in train_loader:\n    optimizer.zero_grad(set_to_none=True)\n    loss = criterion(model(x), y)\n    loss.backward()\n    optimizer.step()\n\nmodel.eval()\nwith torch.inference_mode():\n    for x, y in val_loader:\n        val_loss += criterion(model(x), y).item()`
+  },
+  {
+    id: "lab6", phase: 5, title: "Scaled Dot-Product Causal Self-Attention (PyTorch)",
+    task: "Implement single-head causal self-attention so token t cannot attend to future tokens > t.",
+    starter: `import torch, math\nimport torch.nn.functional as F\n\ndef causal_attention(Q, K, V):\n    # Q, K, V shape: (B, T, D)\n    # TODO: scores, scale, causal mask, softmax, matmul V\n    pass`,
+    checks: [
+      "Scale Q @ K.transpose(-2, -1) by 1.0 / math.sqrt(Q.size(-1))",
+      "Apply upper-triangular mask filled with float('-inf') before softmax",
+      "Multiply attention weights (B, T, T) by V (B, T, D) -> (B, T, D)"
+    ],
+    solution: `import torch, math\nimport torch.nn.functional as F\n\ndef causal_attention(Q, K, V):\n    B, T, D = Q.shape\n    scores = (Q @ K.transpose(-2, -1)) / math.sqrt(D)\n    mask = torch.triu(torch.ones(T, T, device=Q.device, dtype=torch.bool), diagonal=1)\n    scores = scores.masked_fill(mask, float("-inf"))\n    attn = F.softmax(scores, dim=-1)\n    return attn @ V`
+  },
+  {
+    id: "lab7", phase: 6, title: "Reciprocal Rank Fusion (RRF) for Hybrid RAG",
+    task: "Combine a ranked list of doc IDs from BM25 and Dense Vector Search using RRF score = sum(1 / (k + rank)).",
+    starter: `def reciprocal_rank_fusion(bm25_ids, dense_ids, k=60):\n    # Return doc_ids sorted by descending RRF score\n    pass`,
+    checks: [
+      "Use 1-based rank (enumerate(ids, start=1))",
+      "Accumulate 1.0 / (k + rank) per doc_id across both lists",
+      "Return sorted list descending by combined RRF score"
+    ],
+    solution: `from collections import defaultdict\n\ndef reciprocal_rank_fusion(bm25_ids, dense_ids, k=60):\n    scores = defaultdict(float)\n    for ranking in (bm25_ids, dense_ids):\n        for rank, doc_id in enumerate(ranking, start=1):\n            scores[doc_id] += 1.0 / (k + rank)\n    return [doc for doc, _ in sorted(scores.items(), key=lambda x: x[1], reverse=True)]`
+  },
+  {
+    id: "lab8", phase: 6, title: "LoRA Linear Layer from Scratch in PyTorch",
+    task: "Wrap a frozen nn.Linear layer with trainable low-rank matrices A (in, r) and B (r, out) initialized so ΔW = 0 at step 0.",
+    starter: `import torch, torch.nn as nn\n\nclass LoRALinear(nn.Module):\n    def __init__(self, base_linear: nn.Linear, r=8, alpha=16):\n        super().__init__()\n        # TODO: freeze base_linear, init A (normal) and B (zeros)\n        pass`,
+    checks: [
+      "Freeze base_linear.weight.requires_grad = False",
+      "Initialize B to zeros so initial output matches pretrained model identically",
+      "Scale adapter output by (alpha / r) and add to base_linear(x)"
+    ],
+    solution: `import torch, torch.nn as nn, math\n\nclass LoRALinear(nn.Module):\n    def __init__(self, base_linear: nn.Linear, r=8, alpha=16):\n        super().__init__()\n        self.base = base_linear\n        for p in self.base.parameters():\n            p.requires_grad = False\n        self.A = nn.Parameter(torch.randn(base_linear.in_features, r) * (1 / math.sqrt(r)))\n        self.B = nn.Parameter(torch.zeros(r, base_linear.out_features))\n        self.scale = alpha / r\n    def forward(self, x):\n        return self.base(x) + (x @ self.A @ self.B) * self.scale`
+  },
+  {
+    id: "lab9", phase: 7, title: "Production FastAPI ML Inference Endpoint with Lifespan",
+    task: "Write a FastAPI service that loads the model once on startup via lifespan, validates features with Pydantic, and returns prediction + latency_ms.",
+    starter: `from contextlib import asynccontextmanager\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\n# TODO: lifespan loader, PredictRequest, /health and /predict endpoints`,
+    checks: [
+      "Load model once inside @asynccontextmanager async def lifespan(app)",
+      "Validate input schema strictly with Pydantic BaseModel",
+      "Measure and return inference latency_ms using time.perf_counter()"
+    ],
+    solution: `import time, joblib\nfrom contextlib import asynccontextmanager\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\nml_models = {}\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    ml_models["clf"] = joblib.load("model.joblib")\n    yield\n    ml_models.clear()\n\napp = FastAPI(lifespan=lifespan)\n\nclass PredictRequest(BaseModel):\n    features: list[float]\n\n@app.post("/predict")\ndef predict(req: PredictRequest):\n    t0 = time.perf_counter()\n    prob = float(ml_models["clf"].predict_proba([req.features])[0][1])\n    return {"probability": prob, "latency_ms": round((time.perf_counter() - t0) * 1000, 2)}`
+  },
+  {
+    id: "lab10", phase: 7, title: "Compute Population Stability Index (PSI) for Data Drift",
+    task: "Write a Python function calculating PSI between expected (train) and actual (prod) feature distributions to alert when PSI > 0.2.",
+    starter: `import numpy as np\n\ndef compute_psi(expected, actual, bins=10):\n    # PSI = sum((actual_pct - expected_pct) * ln(actual_pct / expected_pct))\n    pass`,
+    checks: [
+      "Compute bin edges from expected percentiles so bins are well-populated",
+      "Clip bin proportions with eps=1e-6 to avoid division by zero or log(0)",
+      "Flag PSI < 0.1 (stable), 0.1–0.2 (moderate shift), > 0.2 (significant drift)"
+    ],
+    solution: `import numpy as np\n\ndef compute_psi(expected, actual, bins=10):\n    edges = np.quantile(expected, np.linspace(0, 1, bins + 1))\n    edges[0], edges[-1] = -np.inf, np.inf\n    exp_pct = np.clip(np.histogram(expected, edges)[0] / len(expected), 1e-6, 1.0)\n    act_pct = np.clip(np.histogram(actual, edges)[0] / len(actual), 1e-6, 1.0)\n    return float(np.sum((act_pct - exp_pct) * np.log(act_pct / exp_pct)))`
+  }
+];
+
+// ==================== COMPANY-WISE ML INTERVIEW QUESTIONS (24 QUESTIONS) ====================
+const COMPANIES = ["All", "Google", "Meta", "Amazon", "Microsoft", "NVIDIA", "Goldman Sachs", "IBM"];
+
+const COMPANY_QUESTIONS = [
+  { id: "c1", title: "Derive Scaled Dot-Product Attention & explain why √d_k is needed", type: "Conceptual", companies: ["Google", "Meta", "NVIDIA", "Microsoft"], note: "Explain variance growth of dot product -> softmax saturation -> vanishing gradients." },
+  { id: "c2", title: "Implement K-Means clustering from scratch in NumPy (vectorized)", type: "Applied Coding", companies: ["Google", "Amazon", "Microsoft", "IBM"], note: "Handle empty clusters, convergence tolerance, and K-Means++ initialization." },
+  { id: "c3", title: "Design YouTube / Reels Short-Video Recommendation System", type: "ML System Design", companies: ["Google", "Meta"], note: "Two-tower candidate generation, multi-task ranker (watch-time + likes), exploration vs exploitation." },
+  { id: "c4", title: "Why does L1 regularization produce sparse weights while L2 shrinks smoothly?", type: "Conceptual", companies: ["Amazon", "Goldman Sachs", "Microsoft", "IBM"], note: "Compare diamond L1 ball vs circular L2 ball + constant vs proportional subgradient." },
+  { id: "c5", title: "Design Real-Time Credit Card Fraud Detection (<50ms SLA)", type: "ML System Design", companies: ["Goldman Sachs", "Amazon"], note: "Streaming velocity features, 1:500 imbalance (PR-AUC), delayed chargeback labels, shadow deploy." },
+  { id: "c6", title: "Implement Multi-Head Self-Attention with KV-Cache in PyTorch", type: "Applied Coding", companies: ["NVIDIA", "Google", "Meta"], note: "Track past_key_values tensor shapes (B, H, T_past+1, D_head) and memory savings." },
+  { id: "c7", title: "Explain Bias-Variance Tradeoff in Bagging (RF) vs Boosting (XGBoost)", type: "Conceptual", companies: ["Amazon", "Goldman Sachs", "IBM", "Microsoft"], note: "Bagging averages deep trees -> variance drops; Boosting fits residuals sequentially -> bias drops." },
+  { id: "c8", title: "Design an Enterprise RAG Assistant with Citations & Access Control", type: "ML System Design", companies: ["Microsoft", "IBM", "Amazon", "Google"], note: "Hybrid BM25 + dense search, metadata ACL filtering pre-retrieval, reranker, faithfulness evals." },
+  { id: "c9", title: "Debug a Neural Network whose training loss is NaN after epoch 2", type: "Applied Coding", companies: ["Meta", "NVIDIA", "Google"], note: "Check LR/gradient clipping, log(0) in loss, unnormalized inputs, FP16 underflow/overflow." },
+  { id: "c10", title: "BatchNorm vs LayerNorm vs RMSNorm — why do Transformers use LayerNorm/RMSNorm?", type: "Conceptual", companies: ["Google", "Meta", "NVIDIA"], note: "Variable sequence lengths & small batch sizes break BatchNorm stats; LayerNorm normalizes per token." },
+  { id: "c11", title: "Implement ROC-AUC from scratch without scikit-learn", type: "Applied Coding", companies: ["Goldman Sachs", "Amazon", "Meta"], note: "Sort by descending score, compute TPR/FPR pairs, integrate via trapezoidal rule — O(n log n)." },
+  { id: "c12", title: "When would you choose LoRA Fine-Tuning vs Prompting vs RAG?", type: "Conceptual", companies: ["Microsoft", "IBM", "Amazon", "Google"], note: "Decision matrix: freshness/citations -> RAG; style/format/domain skill -> LoRA; rapid prototype -> Prompting." },
+  { id: "c13", title: "Design Amazon Product Search Ranking (Query -> Top Products)", type: "ML System Design", companies: ["Amazon", "Microsoft"], note: "Query understanding, lexical+semantic retrieval, LambdaMART/GBDT ranker optimizing NDCG & conversion." },
+  { id: "c14", title: "Explain how INT8 / FP4 Quantization works and its accuracy-latency tradeoff", type: "Conceptual", companies: ["NVIDIA", "Google", "Meta"], note: "Affine scale/zero-point mapping, activation outliers, PTQ vs QAT, memory bandwidth bottleneck in LLM decoding." },
+  { id: "c15", title: "Write a leak-free Time-Series Cross-Validation & Feature Pipeline", type: "Applied Coding", companies: ["Goldman Sachs", "Amazon", "IBM"], note: "Lag features computed strictly from t-1, expanding window split, no future lookahead in scaling." },
+  { id: "c16", title: "Why does Cosine Similarity outperform Euclidean Distance for high-dim text embeddings?", type: "Conceptual", companies: ["Google", "Microsoft", "Meta"], note: "Curse of dimensionality & document length invariance; normalized embeddings align dot product with cosine." },
+  { id: "c17", title: "Design a Spam / Harmful Content Detection System at Scale", type: "ML System Design", companies: ["Meta", "Google", "Microsoft"], note: "Multi-modal signals (text+image+graph), human-in-the-loop active learning, adversarial drift handling." },
+  { id: "c18", title: "Explain AdamW vs Adam — why decouple Weight Decay?", type: "Conceptual", companies: ["NVIDIA", "Google", "Meta"], note: "In standard Adam, L2 penalty gets divided by adaptive sqrt(v_t), shrinking decay unevenly; AdamW applies it directly to weights." },
+  { id: "c19", title: "Implement Softmax + Cross-Entropy backward pass analytically", type: "Applied Coding", companies: ["Google", "NVIDIA", "Meta"], note: "Show the clean simplification ∂L/∂z = p - y (predicted prob minus one-hot true label)." },
+  { id: "c20", title: "How do you evaluate an LLM / RAG system without human labeling every deploy?", type: "Conceptual", companies: ["Microsoft", "IBM", "Amazon"], note: "Golden eval set, retrieval Recall@K / MRR, LLM-as-a-Judge rubric for faithfulness/groundedness, latency budgets." },
+  { id: "c21", title: "Explain Precision, Recall, F1, and Calibration on Imbalanced Datasets", type: "Conceptual", companies: ["Goldman Sachs", "IBM", "Amazon"], note: "Calibration (Platt/Isotonic) ensures predicted 0.2 probability truly occurs 20% of the time for expected-value decisions." },
+  { id: "c22", title: "Design a FastAPI + GPU Batching Inference Server for an ML Model", type: "ML System Design", companies: ["NVIDIA", "Amazon", "Microsoft", "IBM"], note: "Dynamic micro-batching, async queue, ONNX/TensorRT, health/readiness probes, p99 latency monitoring." },
+  { id: "c23", title: "What causes Gradient Vanishing/Exploding and list 4 concrete fixes", type: "Conceptual", companies: ["Google", "NVIDIA", "Meta", "IBM"], note: "Fixes: Residual skip connections, LayerNorm/BatchNorm, He/Xavier init, ReLU/GELU + Gradient Clipping." },
+  { id: "c24", title: "Explain how HNSW (Hierarchical Navigable Small World) enables fast vector search", type: "Conceptual", companies: ["Google", "Microsoft", "Amazon"], note: "Multi-layer skip-list-like proximity graph: coarse top layers jump fast, dense bottom layer refines nearest neighbors in O(log N)." }
+];
+
+const DAILY_HABITS = [
+  { key: "notes", label: "Summarize today's ML concept in 3 own-words sentences (Feynman test)" },
+  { key: "code", label: "Run or write at least 15 lines of Python / PyTorch code (no passive-only watching)" },
+  { key: "recall", label: "Answer 1 Conceptual Quiz question or review 1 past formula without peeking" }
+];
+
+const ML_SNIPPETS = [
+  { title: "Device-Agnostic PyTorch Setup & Seed", code: 'device = "cuda" if torch.cuda.is_available() else "cpu"; torch.manual_seed(42)' },
+  { title: "Clean Validation Block (No Grad + Eval)", code: 'model.eval()\nwith torch.inference_mode(): logits = model(x.to(device))' },
+  { title: "Leak-Free Sklearn Pipeline", code: 'pipe = Pipeline([("imp", SimpleImputer()), ("sc", StandardScaler()), ("clf", LogisticRegression())])' },
+  { title: "AdamW + Cosine Annealing LR", code: 'opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)' },
+  { title: "Cosine Similarity Matrix (NumPy)", code: 'norm = X / (np.linalg.norm(X, axis=1, keepdims=True) + 1e-8); sim = norm @ norm.T' }
+];
+
+const DEFAULT_PRIZES = [
+  { id: "chai", title: "Chai & Lo-Fi Music Break (20 min)", cost: 40, icon: "☕" },
+  { id: "episode", title: "Guilt-Free Episode / YouTube Break", cost: 90, icon: "🎬" },
+  { id: "gaming", title: "1 Hour Uninterrupted Gaming Session", cost: 130, icon: "🎮" },
+  { id: "treat", title: "Favorite Street Food / Dessert Treat", cost: 180, icon: "🍕" },
+  { id: "movie", title: "Weekend Movie Night (No Study Guilt)", cost: 260, icon: "🍿" },
+  { id: "gear", title: "Desk / GPU Credits / Book Reward", cost: 500, icon: "🚀" }
+];
+
+const AMBIENT_SOUNDS = [
+  { id: "rain", name: "Soft Rain", desc: "Gentle rainfall", icon: "cloud-rain" },
+  { id: "brown", name: "Brown Noise", desc: "Deep warm focus", icon: "waves" },
+  { id: "pad", name: "Tibetan Pad", desc: "Warm calm drone", icon: "sparkles" },
+  { id: "wind", name: "Forest Wind", desc: "Soft night breeze", icon: "wind" },
+  { id: "alpha", name: "Alpha Hum", desc: "8Hz focus wave", icon: "radio" }
+];
+
+// ==================== DATE & 4:00 AM ROLLOVER HELPERS ====================
+function getEffectiveStudyDate(now = new Date()) {
+  const shifted = new Date(now.getTime());
+  if (shifted.getHours() < DAY_ROLLOVER_HOUR) {
+    shifted.setDate(shifted.getDate() - 1);
+  }
+  return new Date(shifted.getFullYear(), shifted.getMonth(), shifted.getDate());
+}
+
+function getLocalISODate(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function getEffectiveStudyDateISO(now = new Date()) {
+  return getLocalISODate(getEffectiveStudyDate(now));
+}
+
+function formatShortDate(iso) {
+  const d = new Date(iso + "T00:00:00");
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+function formatDurationCompact(sec) {
+  const totalMin = Math.floor(Math.max(0, sec) / 60);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
+
+// ==================== PERSISTENT STATE ====================
+function loadState() {
+  const todayISO = getEffectiveStudyDateISO();
+  const fallback = {
+    startDate: todayISO,
+    dailyGoal: 2,
+    completedTracks: {},     // { "m1_1_c": true, "m1_1_a": true }
+    quizSolved: {},          // { "q1": true }
+    labsCompleted: {},       // { "lab1": true }
+    labChecks: {},           // { "lab1": { 0: true } }
+    labNotes: {},            // { "lab1": "..." }
+    companySolved: {},       // { "c1": true }
+    dailyActivity: {},       // { "2026-12-04": countOfActions }
+    habitsByDate: {},        // { "2026-12-04": { notes: true } }
+    focusSessions: 0,
+    dailyFocusSec: 0,
+    lastTimerResetStudyDate: todayISO,
+    spentCoins: 0,
+    customPrizes: [],
+    redemptions: [],
+    reminder: { enabled: true, time: "21:00", lastNotifiedDate: null },
+    theme: "dark",
+    quoteIndex: 0
+  };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return { ...fallback, ...parsed, reminder: { ...fallback.reminder, ...(parsed.reminder || {}) } };
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let state = loadState();
+let activeTab = "roadmap";
+let selectedPhase = 1;
+let practiceMode = "conceptual";
+let selectedCompany = "All";
+let expandedCompanyNotes = {};
+let expandedLabSolutions = {};
+let quizFeedback = {}; // { qId: { selectedIdx, correct } }
+
+function logDailyAction(delta) {
+  const key = getEffectiveStudyDateISO();
+  const cur = state.dailyActivity[key] || 0;
+  state.dailyActivity[key] = Math.max(0, cur + delta);
+}
+
+// ==================== CONSISTENCY, XP & COINS ENGINE ====================
+function computeMetrics() {
+  const todayISO = getEffectiveStudyDateISO();
+  const startD = new Date((state.startDate || todayISO) + "T00:00:00");
+  const todayD = new Date(todayISO + "T00:00:00");
+  const goal = Number(state.dailyGoal) || 2;
+
+  let conceptDone = 0, appliedDone = 0;
+  ALL_MODULES.forEach(m => {
+    if (state.completedTracks[`${m.id}_c`]) conceptDone++;
+    if (state.completedTracks[`${m.id}_a`]) appliedDone++;
+  });
+  const totalTracksDone = conceptDone + appliedDone;
+  const quizCount = Object.keys(state.quizSolved || {}).length;
+  const labsCount = Object.keys(state.labsCompleted || {}).length;
+  const compCount = Object.keys(state.companySolved || {}).length;
+
+  let habitTotal = 0;
+  Object.values(state.habitsByDate || {}).forEach(dayMap => {
+    Object.values(dayMap || {}).forEach(v => { if (v) habitTotal++; });
+  });
+
+  // XP & Coins
+  const xp = conceptDone * 25 + appliedDone * 45 + quizCount * 15 + labsCount * 40 + compCount * 20 + habitTotal * 5 + (state.focusSessions || 0) * 25;
+  const earnedCoins = conceptDone * 20 + appliedDone * 35 + quizCount * 10 + labsCount * 30 + compCount * 15 + (state.focusSessions || 0) * 20;
+  const availableCoins = Math.max(0, earnedCoins - (state.spentCoins || 0));
+
+  // Evaluate elapsed days since startDate (everyday progress required!)
+  let elapsedDays = 0;
+  let elapsedRatioSum = 0;
+  let missedDays = 0;
+  let extraCount = 0;
+  let activeDays = 0;
+
+  const cursor = new Date(startD.getTime());
+  while (cursor < todayD) {
+    const iso = getLocalISODate(cursor);
+    const acts = state.dailyActivity[iso] || 0;
+    elapsedDays++;
+    if (acts > 0) activeDays++;
+    else missedDays++;
+    elapsedRatioSum += Math.min(1, acts / goal);
+    if (acts > goal) extraCount += (acts - goal);
+    cursor.setDate(cursor.getDate() + 1);
+  }
+
+  const todayActs = state.dailyActivity[todayISO] || 0;
+  if (todayActs > 0) activeDays++;
+  const todayRatio = Math.min(1, todayActs / goal);
+  if (todayActs > goal) extraCount += (todayActs - goal);
+
+  // Streak ending today or yesterday
+  let streak = 0;
+  const sCur = new Date(todayD.getTime());
+  if ((state.dailyActivity[getLocalISODate(sCur)] || 0) === 0) {
+    sCur.setDate(sCur.getDate() - 1);
+  }
+  while (sCur >= startD) {
+    if ((state.dailyActivity[getLocalISODate(sCur)] || 0) > 0) {
+      streak++;
+      sCur.setDate(sCur.getDate() - 1);
+    } else break;
+  }
+
+  let consistencyScore = 70;
+  if (elapsedDays === 0) {
+    consistencyScore = Math.round(70 + todayRatio * 30 + extraCount * 4);
+  } else {
+    const baseAvg = (elapsedRatioSum / elapsedDays) * 85;
+    consistencyScore = Math.round(baseAvg + todayRatio * 15 - missedDays * 8 + extraCount * 4);
+  }
+  consistencyScore = Math.max(0, Math.min(120, consistencyScore));
+
+  let tier = "Steady", tierClass = "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400", barClass = "bg-emerald-500";
+  if (consistencyScore > 100) {
+    tier = "Overdrive"; tierClass = "bg-violet-500/15 text-violet-600 dark:text-violet-400"; barClass = "bg-violet-500";
+  } else if (consistencyScore >= 85) {
+    tier = "Locked In"; tierClass = "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"; barClass = "bg-emerald-500";
+  } else if (consistencyScore >= 65) {
+    tier = "Steady"; tierClass = "bg-sky-500/10 text-sky-600 dark:text-sky-400"; barClass = "bg-sky-500";
+  } else if (consistencyScore < 50) {
+    tier = "Recover"; tierClass = "bg-rose-500/10 text-rose-600 dark:text-rose-400"; barClass = "bg-rose-500";
+  } else {
+    tier = "Building"; tierClass = "bg-amber-500/10 text-amber-600 dark:text-amber-400"; barClass = "bg-amber-500";
+  }
+
+  const level = Math.floor(xp / 350) + 1;
+  const xpInLevel = xp % 350;
+  const rankNames = ["Gradient Apprentice", "Feature Alchemist", "Classical ML Pro", "PyTorch Builder", "Transformer Architect", "LLM Systems Eng.", "Staff ML Engineer"];
+  const rankName = rankNames[Math.min(rankNames.length - 1, level - 1)];
+
+  return {
+    todayISO, goal, todayActs, todayRatio,
+    conceptDone, appliedDone, totalTracksDone,
+    quizCount, labsCount, compCount,
+    xp, earnedCoins, availableCoins,
+    activeDays, missedDays, extraCount, streak,
+    consistencyScore, tier, tierClass, barClass,
+    level, xpInLevel, rankName
+  };
+}
+
+// ==================== TOASTS & CONFETTI ====================
+function showToast(message, type = "info") {
+  const container = document.getElementById("toast-container");
+  const toast = document.createElement("div");
+  const styles = {
+    info: "border-zinc-200 dark:border-zinc-700 bg-white dark:bg-surface-850 text-zinc-900 dark:text-zinc-100",
+    success: "border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-100",
+    reward: "border-amber-500/40 bg-amber-50 dark:bg-amber-950/80 text-amber-900 dark:text-amber-100",
+    warn: "border-rose-500/40 bg-rose-50 dark:bg-rose-950/80 text-rose-900 dark:text-rose-100"
+  };
+  toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateY(8px)";
+    setTimeout(() => toast.remove(), 250);
+  }, 3400);
+}
+
+function celebrate() {
+  if (typeof confetti === "function") {
+    confetti({ particleCount: 55, spread: 60, origin: { y: 0.72 }, colors: ["#10b981", "#6366f1", "#f59e0b", "#8b5cf6"] });
+  }
+}
+
+// ==================== WEB AUDIO API SOUNDSCAPES & CHIME ====================
+let audioCtx = null, masterGain = null, activeSoundId = null, activeNodes = [], isMuted = false, masterVolume = 0.45;
+
+function ensureAudioContext() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = isMuted ? 0 : masterVolume;
+    masterGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function stopAmbientSound() {
+  activeNodes.forEach(n => {
+    try { if (n.stop) n.stop(); } catch (e) {}
+    try { if (n.disconnect) n.disconnect(); } catch (e) {}
+  });
+  activeNodes = [];
+  activeSoundId = null;
+  const wave = document.getElementById("audio-wave");
+  if (wave) { wave.classList.add("hidden"); wave.classList.remove("flex"); }
+  renderSoundGrid();
+}
+
+function createNoiseBuffer(ctx, type) {
+  const bufferSize = ctx.sampleRate * 3;
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  let lastOut = 0, b0 = 0, b1 = 0, b2 = 0;
+  for (let i = 0; i < bufferSize; i++) {
+    const white = Math.random() * 2 - 1;
+    if (type === "brown") {
+      data[i] = (lastOut + 0.02 * white) / 1.02;
+      lastOut = data[i];
+      data[i] *= 2.8;
+    } else {
+      b0 = 0.997 * b0 + white * 0.029;
+      b1 = 0.985 * b1 + white * 0.032;
+      b2 = 0.950 * b2 + white * 0.048;
+      data[i] = (b0 + b1 + b2 + white * 0.015) * 1.4;
+    }
+  }
+  return buffer;
+}
+
+function playAmbientSound(id) {
+  if (activeSoundId === id) { stopAmbientSound(); return; }
+  stopAmbientSound();
+  const ctx = ensureAudioContext();
+  if (!ctx) { showToast("Web Audio not supported in this browser.", "warn"); return; }
+  activeSoundId = id;
+  if (id === "rain") {
+    const src = ctx.createBufferSource(); src.buffer = createNoiseBuffer(ctx, "pink"); src.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 950; f.Q.value = 0.7;
+    const g = ctx.createGain(); g.gain.value = 0.55;
+    src.connect(f); f.connect(g); g.connect(masterGain); src.start();
+    activeNodes.push(src, f, g);
+  } else if (id === "brown") {
+    const src = ctx.createBufferSource(); src.buffer = createNoiseBuffer(ctx, "brown"); src.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 340;
+    const g = ctx.createGain(); g.gain.value = 0.65;
+    src.connect(f); f.connect(g); g.connect(masterGain); src.start();
+    activeNodes.push(src, f, g);
+  } else if (id === "pad") {
+    [174, 261.63, 329.63].forEach((freq, idx) => {
+      const osc = ctx.createOscillator(); osc.type = idx === 0 ? "sine" : "triangle"; osc.frequency.value = freq;
+      const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 520;
+      const g = ctx.createGain(); g.gain.value = idx === 0 ? 0.14 : 0.06;
+      osc.connect(f); f.connect(g); g.connect(masterGain); osc.start();
+      activeNodes.push(osc, f, g);
+    });
+  } else if (id === "wind") {
+    const src = ctx.createBufferSource(); src.buffer = createNoiseBuffer(ctx, "pink"); src.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 420; f.Q.value = 2.2;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.12;
+    const lg = ctx.createGain(); lg.gain.value = 180;
+    lfo.connect(lg); lg.connect(f.frequency);
+    const g = ctx.createGain(); g.gain.value = 0.45;
+    src.connect(f); f.connect(g); g.connect(masterGain); src.start(); lfo.start();
+    activeNodes.push(src, f, lfo, lg, g);
+  } else if (id === "alpha") {
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+    o1.type = "sine"; o2.type = "sine"; o1.frequency.value = 200; o2.frequency.value = 208;
+    const g = ctx.createGain(); g.gain.value = 0.11;
+    o1.connect(g); o2.connect(g); g.connect(masterGain); o1.start(); o2.start();
+    activeNodes.push(o1, o2, g);
+  }
+  const wave = document.getElementById("audio-wave");
+  if (wave) { wave.classList.remove("hidden"); wave.classList.add("flex"); }
+  renderSoundGrid();
+}
+
+function playGentleChime() {
+  try {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      g.gain.setValueAtTime(0.001, now + i * 0.12);
+      g.gain.exponentialRampToValueAtTime(0.12, now + i * 0.12 + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 0.7);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now + i * 0.12); osc.stop(now + i * 0.12 + 0.75);
+    });
+  } catch (e) {}
+}
+
+// ==================== FOCUS TIMER & 4:00 AM DAILY RESET ====================
+let timerMode = "countdown", countdownDurationSec = 25 * 60, timerSeconds = 25 * 60, timerRunning = false, timerInterval = null;
+const RING_CIRC = 2 * Math.PI * 88;
+
+function formatClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function stopTimerInterval() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  timerRunning = false;
+}
+
+function updateTimerUI() {
+  document.getElementById("timer-display").textContent = formatClock(timerSeconds);
+  const ring = document.getElementById("timer-ring-progress");
+  const frac = timerMode === "countdown"
+    ? (countdownDurationSec > 0 ? timerSeconds / countdownDurationSec : 0)
+    : ((timerSeconds % 3600) / 3600);
+  ring.style.strokeDashoffset = String(RING_CIRC * (1 - frac));
+  document.getElementById("timer-start-label").textContent = timerRunning ? "Pause" : "Start";
+  document.getElementById("timer-status-text").textContent = timerRunning
+    ? (timerMode === "countdown" ? "Deep ML focus active" : "Tracking study time")
+    : (timerSeconds === 0 && timerMode === "countdown" ? "Session complete!" : "Ready to focus");
+}
+
+function resetTimer() {
+  stopTimerInterval();
+  timerSeconds = timerMode === "countdown" ? countdownDurationSec : 0;
+  updateTimerUI();
+}
+
+function checkDaily4AMReset(isInit = false) {
+  const effectiveISO = getEffectiveStudyDateISO();
+  if (!state.lastTimerResetStudyDate) {
+    state.lastTimerResetStudyDate = effectiveISO;
+    saveState();
+    return false;
+  }
+  if (state.lastTimerResetStudyDate !== effectiveISO) {
+    state.lastTimerResetStudyDate = effectiveISO;
+    state.dailyFocusSec = 0;
+    saveState();
+    resetTimer();
+    if (!isInit) {
+      showToast("4:00 AM rollover — new study day started and focus timer reset.", "info");
+      renderAll();
+    }
+    return true;
+  }
+  return false;
+}
+
+function update4AMIndicators() {
+  const now = new Date();
+  const isLateNight = now.getHours() < DAY_ROLLOVER_HOUR;
+  const pill = document.getElementById("late-night-pill");
+  if (pill) {
+    if (isLateNight) {
+      pill.textContent = `Late-Night Mode · Counting for ${formatShortDate(getEffectiveStudyDateISO(now))}`;
+      pill.classList.remove("hidden");
+    } else {
+      pill.classList.add("hidden");
+    }
+  }
+  const ft = document.getElementById("daily-focus-total");
+  if (ft) ft.textContent = formatDurationCompact(state.dailyFocusSec || 0);
+  const rc = document.getElementById("timer-reset-countdown");
+  if (rc) {
+    const nextReset = new Date(now.getFullYear(), now.getMonth(), now.getDate(), DAY_ROLLOVER_HOUR, 0, 0);
+    if (nextReset <= now) nextReset.setDate(nextReset.getDate() + 1);
+    const diffMin = Math.ceil((nextReset - now) / 60000);
+    rc.textContent = `Resets at 4:00 AM (in ${Math.floor(diffMin / 60)}h ${diffMin % 60}m)`;
+  }
+}
+
+function toggleTimer() {
+  if (timerRunning) { stopTimerInterval(); updateTimerUI(); return; }
+  if (timerMode === "countdown" && timerSeconds <= 0) timerSeconds = countdownDurationSec;
+  timerRunning = true;
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    if (checkDaily4AMReset(false)) return;
+    state.dailyFocusSec = (state.dailyFocusSec || 0) + 1;
+    if (state.dailyFocusSec % 15 === 0) saveState();
+    if (timerMode === "countdown") {
+      timerSeconds--;
+      if (timerSeconds <= 0) {
+        timerSeconds = 0;
+        stopTimerInterval();
+        state.focusSessions = (state.focusSessions || 0) + 1;
+        logDailyAction(1);
+        saveState();
+        playGentleChime();
+        celebrate();
+        showToast("Focus session complete! +25 XP, +20 Coins & +1 daily progress.", "reward");
+        renderAll();
+      }
+    } else {
+      timerSeconds++;
+    }
+    updateTimerUI();
+    update4AMIndicators();
+  }, 1000);
+}
+
+function setTimerMode(mode) {
+  stopTimerInterval();
+  timerMode = mode;
+  timerSeconds = mode === "countdown" ? countdownDurationSec : 0;
+  document.getElementById("timer-presets-row").classList.toggle("hidden", mode !== "countdown");
+  const activeCls = "bg-white dark:bg-surface-700 text-zinc-900 dark:text-white shadow-sm";
+  const idleCls = "text-zinc-500 dark:text-zinc-400";
+  document.getElementById("mode-countdown-btn").className = `px-3.5 py-1.5 rounded-lg text-xs font-medium transition ${mode === "countdown" ? activeCls : idleCls}`;
+  document.getElementById("mode-stopwatch-btn").className = `px-3.5 py-1.5 rounded-lg text-xs font-medium transition ${mode === "stopwatch" ? activeCls : idleCls}`;
+  updateTimerUI();
+}
+
+function updateFocusModuleMeta() {
+  const sel = document.getElementById("focus-module-select");
+  if (!sel) return;
+  const mod = ALL_MODULES.find(m => m.id === sel.value) || ALL_MODULES[0];
+  document.getElementById("focus-yt-link").href = mod.ytUrl;
+  document.getElementById("focus-module-applied").textContent = `Applied Lab: ${mod.applied}`;
+}
+
+// ==================== DAILY REMINDER ====================
+function updateReminderCountdown() {
+  const el = document.getElementById("reminder-countdown");
+  if (!el) return;
+  if (!state.reminder.enabled) { el.textContent = "Daily reminder paused"; return; }
+  const [hh, mm] = (state.reminder.time || "21:00").split(":").map(Number);
+  const now = new Date();
+  const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+  if (target <= now) {
+    const effStr = getEffectiveStudyDateISO(now);
+    if (now.getHours() === hh && now.getMinutes() === mm && state.reminder.lastNotifiedDate !== effStr) {
+      state.reminder.lastNotifiedDate = effStr;
+      saveState();
+      triggerDailyReminder();
+    }
+    target.setDate(target.getDate() + 1);
+  }
+  const diffMin = Math.ceil((target - now) / 60000);
+  el.textContent = `Next reminder in ${Math.floor(diffMin / 60)}h ${diffMin % 60}m (${state.reminder.time})`;
+}
+
+function triggerDailyReminder() {
+  const m = computeMetrics();
+  const rem = Math.max(0, m.goal - m.todayActs);
+  const msg = rem > 0
+    ? `ML Cadence Reminder: Complete ${rem} more task${rem > 1 ? "s" : ""} before 4:00 AM to keep your streak alive!`
+    : `Daily ML goal hit (${m.todayActs}/${m.goal})! Do 1 extra lab or quiz for +4 Overdrive consistency.`;
+  playGentleChime();
+  showToast(msg, "info");
+  if ("Notification" in window && Notification.permission === "granted") {
+    try { new Notification("ML Cadence — Ajit", { body: msg }); } catch (e) {}
+  }
+}
+
+// ==================== MUTATIONS ====================
+function toggleModuleTrack(modId, kind) {
+  const key = `${modId}_${kind}`;
+  const beforeActs = state.dailyActivity[getEffectiveStudyDateISO()] || 0;
+  const goal = Number(state.dailyGoal) || 2;
+  if (state.completedTracks[key]) {
+    delete state.completedTracks[key];
+    logDailyAction(-1);
+  } else {
+    state.completedTracks[key] = true;
+    logDailyAction(1);
+    const afterActs = state.dailyActivity[getEffectiveStudyDateISO()] || 0;
+    if (beforeActs < goal && afterActs >= goal) {
+      celebrate();
+      playGentleChime();
+      showToast(`Daily ML goal reached (${afterActs}/${goal})! Consistency locked in.`, "success");
+    } else if (afterActs > goal) {
+      showToast(`Overdrive! Extra task completed (+4 Consistency Bonus).`, "reward");
+    } else {
+      showToast(kind === "c" ? "Conceptual track completed (+25 XP, +20 Coins)" : "Applied track completed (+45 XP, +35 Coins)", "success");
+    }
+  }
+  saveState();
+  renderAll();
+}
+
+function answerQuiz(qId, optIdx) {
+  const item = CONCEPTUAL_QUIZ.find(q => q.id === qId);
+  if (!item) return;
+  const correct = optIdx === item.ans;
+  quizFeedback[qId] = { selectedIdx: optIdx, correct };
+  if (correct && !state.quizSolved[qId]) {
+    state.quizSolved[qId] = true;
+    logDailyAction(1);
+    saveState();
+    showToast("Correct! +15 XP, +10 Coins & +1 daily progress.", "success");
+  }
+  renderAll();
+}
+
+function toggleLabComplete(labId) {
+  if (state.labsCompleted[labId]) {
+    delete state.labsCompleted[labId];
+    logDailyAction(-1);
+  } else {
+    state.labsCompleted[labId] = true;
+    logDailyAction(1);
+    celebrate();
+    playGentleChime();
+    showToast("Applied Lab completed! +40 XP & +30 Coins.", "reward");
+  }
+  saveState();
+  renderAll();
+}
+
+function toggleCompanyQ(qId) {
+  if (state.companySolved[qId]) {
+    delete state.companySolved[qId];
+    logDailyAction(-1);
+  } else {
+    state.companySolved[qId] = true;
+    logDailyAction(1);
+    showToast("Company ML question mastered! +20 XP & +15 Coins.", "success");
+  }
+  saveState();
+  renderAll();
+}
+
+function toggleHabit(key) {
+  const todayISO = getEffectiveStudyDateISO();
+  if (!state.habitsByDate[todayISO]) state.habitsByDate[todayISO] = {};
+  state.habitsByDate[todayISO][key] = !state.habitsByDate[todayISO][key];
+  saveState();
+  renderAll();
+}
+
+function redeemPrize(prizeId) {
+  const all = [...DEFAULT_PRIZES, ...(state.customPrizes || [])];
+  const prize = all.find(p => p.id === prizeId);
+  if (!prize) return;
+  const m = computeMetrics();
+  if (m.availableCoins < prize.cost) {
+    showToast(`Need ${prize.cost - m.availableCoins} more Coins for "${prize.title}".`, "warn");
+    return;
+  }
+  state.spentCoins = (state.spentCoins || 0) + prize.cost;
+  state.redemptions.unshift({
+    title: prize.title, icon: prize.icon || "🎁", cost: prize.cost,
+    date: new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+  });
+  saveState();
+  celebrate();
+  playGentleChime();
+  showToast(`Claimed "${prize.title}"! Enjoy your reward, Ajit.`, "reward");
+  renderAll();
+}
+
+// ==================== RENDER FUNCTIONS ====================
+function renderQuote() {
+  const q = QUOTES[state.quoteIndex % QUOTES.length];
+  document.getElementById("quote-text").textContent = `"${q.text}"`;
+  document.getElementById("quote-author").textContent = `— ${q.author}`;
+}
+
+function renderHeaderAndStats(m) {
+  document.getElementById("header-consistency-val").textContent = String(m.consistencyScore);
+  document.getElementById("header-consistency-dot").className = `w-2 h-2 rounded-full ${m.barClass}`;
+  document.getElementById("header-coins-val").textContent = String(m.availableCoins);
+  document.getElementById("roadmap-overall-count").textContent = `${m.totalTracksDone} / ${ALL_MODULES.length * 2}`;
+  document.getElementById("effective-today-label").textContent = formatShortDate(m.todayISO);
+  document.getElementById("today-actions-text").textContent = `${m.todayActs} / ${m.goal} tasks`;
+  document.getElementById("today-goal-bar").style.width = `${Math.round(m.todayRatio * 100)}%`;
+  document.getElementById("today-status-dot").className = `w-2.5 h-2.5 rounded-full ${m.todayActs > m.goal ? 'bg-violet-500' : (m.todayActs >= m.goal ? 'bg-emerald-500' : 'bg-amber-500')}`;
+
+  document.getElementById("consistency-score-big").textContent = String(m.consistencyScore);
+  const tierEl = document.getElementById("consistency-tier");
+  tierEl.textContent = m.tier;
+  tierEl.className = `text-[11px] font-mono px-2 py-0.5 rounded-full ${m.tierClass}`;
+  const bar = document.getElementById("consistency-bar");
+  bar.className = `h-full rounded-full transition-all duration-300 ${m.barClass}`;
+  bar.style.width = `${Math.min(100, m.consistencyScore)}%`;
+
+  document.getElementById("stat-streak").textContent = `${m.streak}d`;
+  document.getElementById("stat-active-days").textContent = String(m.activeDays);
+  document.getElementById("stat-missed").textContent = String(m.missedDays);
+  document.getElementById("stat-extra").textContent = String(m.extraCount);
+}
+
+function renderActivityStrip(m) {
+  const strip = document.getElementById("activity-strip");
+  const todayD = new Date(m.todayISO + "T00:00:00");
+  const startD = new Date((state.startDate || m.todayISO) + "T00:00:00");
+  const cells = [];
+  for (let i = 27; i >= 0; i--) {
+    const d = new Date(todayD.getTime());
+    d.setDate(d.getDate() - i);
+    const iso = getLocalISODate(d);
+    const acts = state.dailyActivity[iso] || 0;
+    const isToday = iso === m.todayISO;
+    const beforeStart = d < startD;
+
+    let cls = "bg-zinc-100 dark:bg-surface-850 text-zinc-400 border-zinc-200 dark:border-zinc-800";
+    if (acts > m.goal) cls = "bg-violet-500 text-white border-violet-500";
+    else if (acts >= m.goal) cls = "bg-emerald-500 text-white border-emerald-500";
+    else if (acts > 0) cls = "bg-amber-500/80 text-white border-amber-500";
+    else if (!beforeStart && !isToday) cls = "bg-rose-500/75 text-white border-rose-500";
+
+    const ring = isToday ? "ring-2 ring-emerald-500 ring-offset-2 ring-offset-white dark:ring-offset-surface-900" : "";
+    cells.push(`
+      <div title="${formatShortDate(iso)}: ${acts} task${acts === 1 ? "" : "s"}"
+        class="h-8 rounded-md border flex flex-col items-center justify-center text-[10px] font-mono ${cls} ${ring}">
+        <span>${d.getDate()}</span>
+      </div>
+    `);
+  }
+  strip.innerHTML = cells.join("");
+}
+
+function renderRoadmapPhase(m) {
+  document.getElementById("phase-pills").innerHTML = ML_PHASES.map(ph => {
+    const done = ph.modules.reduce((acc, mod) => acc + (state.completedTracks[`${mod.id}_c`] ? 1 : 0) + (state.completedTracks[`${mod.id}_a`] ? 1 : 0), 0);
+    const tot = ph.modules.length * 2;
+    const active = ph.id === selectedPhase;
+    return `
+      <button type="button" data-phase-id="${ph.id}"
+        class="phase-pill-btn px-3 py-1.5 rounded-full text-xs font-medium border transition flex items-center gap-1.5 ${active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-surface-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-emerald-500/50'}">
+        <span>P${ph.id}</span>
+        <span class="hidden sm:inline truncate max-w-[120px]">${ph.title.split(":")[0]}</span>
+        <span class="font-mono text-[10px] ${active ? 'text-emerald-100' : 'text-zinc-400'}">${done}/${tot}</span>
+      </button>
+    `;
+  }).join("");
+
+  const ph = ML_PHASES.find(p => p.id === selectedPhase) || ML_PHASES[0];
+  const done = ph.modules.reduce((acc, mod) => acc + (state.completedTracks[`${mod.id}_c`] ? 1 : 0) + (state.completedTracks[`${mod.id}_a`] ? 1 : 0), 0);
+  const tot = ph.modules.length * 2;
+  const pct = tot ? Math.round((done / tot) * 100) : 0;
+
+  document.getElementById("phase-badge").textContent = `Phase ${ph.id} of ${ML_PHASES.length}`;
+  document.getElementById("phase-ratio").textContent = `${done} / ${tot} tracks (${pct}%)`;
+  document.getElementById("phase-title").textContent = ph.title;
+  document.getElementById("phase-desc").textContent = ph.desc;
+  document.getElementById("phase-progress-bar").style.width = `${pct}%`;
+  document.getElementById("prev-phase-btn").disabled = selectedPhase <= 1;
+  document.getElementById("next-phase-btn").disabled = selectedPhase >= ML_PHASES.length;
+
+  document.getElementById("phase-modules-list").innerHTML = ph.modules.map((mod, idx) => {
+    const cDone = Boolean(state.completedTracks[`${mod.id}_c`]);
+    const aDone = Boolean(state.completedTracks[`${mod.id}_a`]);
+    const bothDone = cDone && aDone;
+    return `
+      <div class="rounded-xl border p-4 transition ${bothDone ? 'border-emerald-500/35 bg-emerald-500/[0.03]' : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-surface-850/60'}">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="font-mono text-[11px] text-zinc-400">Module ${ph.id}.${idx + 1}</span>
+            <h3 class="text-sm font-semibold mt-0.5">${mod.title}</h3>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a href="${mod.ytUrl}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition">
+              <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+              <span class="truncate max-w-[180px]">${mod.ytTitle}</span>
+            </a>
+            <button type="button" data-focus-mod="${mod.id}"
+              class="focus-mod-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition">
+              Focus
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" data-mod-id="${mod.id}" data-kind="c"
+            class="track-toggle-btn text-left p-3 rounded-xl border transition flex items-start gap-2.5 ${cDone ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-surface-900 hover:border-emerald-500/40'}">
+            <span class="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 ${cDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-zinc-300 dark:border-zinc-600'}">
+              ${cDone ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+            </span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-mono font-semibold text-sky-600 dark:text-sky-400">CONCEPTUAL (+25 XP)</div>
+              <p class="text-xs mt-1 leading-relaxed ${cDone ? 'line-through text-zinc-400' : 'text-zinc-600 dark:text-zinc-300'}">${mod.concept}</p>
+            </div>
+          </button>
+
+          <button type="button" data-mod-id="${mod.id}" data-kind="a"
+            class="track-toggle-btn text-left p-3 rounded-xl border transition flex items-start gap-2.5 ${aDone ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-surface-900 hover:border-emerald-500/40'}">
+            <span class="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 ${aDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-zinc-300 dark:border-zinc-600'}">
+              ${aDone ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+            </span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400">APPLIED LAB (+45 XP)</div>
+              <p class="text-xs mt-1 leading-relaxed ${aDone ? 'line-through text-zinc-400' : 'text-zinc-600 dark:text-zinc-300'}">${mod.applied}</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Daily Habits for effective today
+  const todayHabits = state.habitsByDate[m.todayISO] || {};
+  const hDone = DAILY_HABITS.filter(h => Boolean(todayHabits[h.key])).length;
+  document.getElementById("habits-count").textContent = `${hDone} / ${DAILY_HABITS.length}`;
+  document.getElementById("daily-habits-list").innerHTML = DAILY_HABITS.map(h => {
+    const checked = Boolean(todayHabits[h.key]);
+    return `
+      <button type="button" data-habit-key="${h.key}"
+        class="habit-toggle-btn w-full text-left flex items-center gap-2.5 p-2.5 rounded-xl border transition text-xs ${checked ? 'border-emerald-500/30 bg-emerald-500/5 text-zinc-400 line-through' : 'border-zinc-200/80 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-surface-850'}">
+        <span class="w-4 h-4 rounded border flex items-center justify-center shrink-0 ${checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-zinc-300 dark:border-zinc-600'}">
+          ${checked ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+        </span>
+        <span>${h.label}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderPracticeArena(m) {
+  const activeCls = "bg-white dark:bg-surface-700 text-zinc-900 dark:text-white shadow-sm";
+  const idleCls = "text-zinc-500 dark:text-zinc-400";
+  document.getElementById("practice-mode-conceptual").className = `px-3.5 py-1.5 rounded-lg text-xs font-medium transition ${practiceMode === "conceptual" ? activeCls : idleCls}`;
+  document.getElementById("practice-mode-applied").className = `px-3.5 py-1.5 rounded-lg text-xs font-medium transition ${practiceMode === "applied" ? activeCls : idleCls}`;
+  document.getElementById("practice-conceptual-panel").classList.toggle("hidden", practiceMode !== "conceptual");
+  document.getElementById("practice-applied-panel").classList.toggle("hidden", practiceMode !== "applied");
+
+  // Conceptual Quiz
+  document.getElementById("quiz-mastered-count").textContent = `${m.quizCount} / ${CONCEPTUAL_QUIZ.length}`;
+  const phFilter = document.getElementById("quiz-phase-filter").value;
+  const qs = phFilter === "All" ? CONCEPTUAL_QUIZ : CONCEPTUAL_QUIZ.filter(q => String(q.phase) === phFilter);
+
+  document.getElementById("quiz-cards-list").innerHTML = qs.map((item, idx) => {
+    const mastered = Boolean(state.quizSolved[item.id]);
+    const fb = quizFeedback[item.id];
+    return `
+      <div class="p-4 rounded-xl border ${mastered ? 'border-emerald-500/35 bg-emerald-500/[0.03]' : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-surface-850/60'}">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-200/70 dark:bg-surface-800 text-zinc-600 dark:text-zinc-400">Phase ${item.phase} · Q${idx + 1}</span>
+          ${mastered ? '<span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">✓ Mastered</span>' : ''}
+        </div>
+        <p class="text-sm font-medium mb-3">${item.q}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${item.options.map((opt, oIdx) => {
+            let optCls = "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-surface-900 hover:border-emerald-500/50";
+            if (fb) {
+              if (oIdx === item.ans) optCls = "border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+              else if (oIdx === fb.selectedIdx && !fb.correct) optCls = "border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-300";
+            }
+            return `
+              <button type="button" data-quiz-id="${item.id}" data-opt-idx="${oIdx}"
+                class="quiz-opt-btn text-left p-2.5 rounded-lg border text-xs transition ${optCls}">
+                <span class="font-mono text-zinc-400 mr-1.5">${String.fromCharCode(65 + oIdx)}.</span>${opt}
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${fb ? `<div class="mt-3 p-3 rounded-lg text-xs leading-relaxed ${fb.correct ? 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-200' : 'bg-rose-500/10 text-rose-800 dark:text-rose-200'}"><strong>${fb.correct ? "Spot on:" : "Key insight:"}</strong> ${item.exp}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+
+  // Applied Labs
+  document.getElementById("labs-completed-count").textContent = `${m.labsCount} / ${APPLIED_LABS.length}`;
+  document.getElementById("applied-labs-list").innerHTML = APPLIED_LABS.map((lab, idx) => {
+    const done = Boolean(state.labsCompleted[lab.id]);
+    const showSol = Boolean(expandedLabSolutions[lab.id]);
+    const checksMap = (state.labChecks && state.labChecks[lab.id]) || {};
+    const draft = (state.labNotes && state.labNotes[lab.id]) || lab.starter;
+
+    return `
+      <div class="p-4 rounded-xl border ${done ? 'border-emerald-500/35 bg-emerald-500/[0.03]' : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-surface-850/60'}">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+          <div>
+            <span class="text-[11px] font-mono text-amber-600 dark:text-amber-400">Lab ${idx + 1} · Phase ${lab.phase}</span>
+            <h3 class="text-sm font-semibold mt-0.5">${lab.title}</h3>
+          </div>
+          <button type="button" data-lab-complete="${lab.id}"
+            class="lab-complete-btn px-3 py-1.5 rounded-lg text-xs font-medium transition ${done ? 'bg-emerald-600 text-white' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20'}">
+            ${done ? "✓ Completed" : "Mark Lab Done"}
+          </button>
+        </div>
+        <p class="text-xs text-zinc-600 dark:text-zinc-300 mb-3">${lab.task}</p>
+
+        <textarea data-lab-note="${lab.id}" rows="5" spellcheck="false"
+          class="lab-scratchpad w-full p-3 rounded-xl text-xs font-mono bg-white dark:bg-surface-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-emerald-500 mb-3">${draft}</textarea>
+
+        <div class="space-y-1.5 mb-3">
+          ${lab.checks.map((chk, cIdx) => {
+            const isC = Boolean(checksMap[cIdx]);
+            return `
+              <button type="button" data-lab-chk="${lab.id}" data-chk-idx="${cIdx}"
+                class="lab-chk-btn w-full text-left flex items-center gap-2 text-xs ${isC ? 'text-zinc-400 line-through' : 'text-zinc-600 dark:text-zinc-300'}">
+                <span class="w-4 h-4 rounded border flex items-center justify-center shrink-0 ${isC ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-zinc-300 dark:border-zinc-600'}">
+                  ${isC ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+                </span>
+                <span>${chk}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" data-lab-sol="${lab.id}"
+            class="lab-sol-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+            ${showSol ? "Hide Reference Solution" : "Reveal Reference Solution"}
+          </button>
+          <button type="button" data-copy-sol="${lab.id}"
+            class="copy-sol-btn px-2.5 py-1 rounded-lg text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition">
+            Copy Solution
+          </button>
+        </div>
+
+        ${showSol ? `<pre class="mt-3 p-3 rounded-xl bg-zinc-900 text-emerald-300 text-xs font-mono overflow-x-auto border border-zinc-800">${lab.solution}</pre>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderCompaniesTab() {
+  document.getElementById("company-pills").innerHTML = COMPANIES.map(c => {
+    const sub = c === "All" ? COMPANY_QUESTIONS : COMPANY_QUESTIONS.filter(q => q.companies.includes(c));
+    const done = sub.filter(q => Boolean(state.companySolved[q.id])).length;
+    const active = c === selectedCompany;
+    return `
+      <button type="button" data-company="${c}"
+        class="company-pill-btn px-3 py-1.5 rounded-full text-xs font-medium border transition flex items-center gap-1.5 ${active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-zinc-50 dark:bg-surface-850 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-emerald-500/50'}">
+        <span>${c}</span>
+        <span class="font-mono text-[10px] ${active ? 'text-emerald-100' : 'text-zinc-400'}">${done}/${sub.length}</span>
+      </button>
+    `;
+  }).join("");
+
+  const q = (document.getElementById("company-search-input").value || "").trim().toLowerCase();
+  const tFilter = document.getElementById("company-type-filter").value;
+  const base = selectedCompany === "All" ? COMPANY_QUESTIONS : COMPANY_QUESTIONS.filter(item => item.companies.includes(selectedCompany));
+  const doneCount = base.filter(item => Boolean(state.companySolved[item.id])).length;
+  const pct = base.length ? Math.round((doneCount / base.length) * 100) : 0;
+
+  document.getElementById("active-company-name").textContent = selectedCompany === "All" ? "All Target Companies" : `${selectedCompany} ML Interview Focus`;
+  document.getElementById("active-company-ratio").textContent = `${doneCount} / ${base.length} (${pct}%)`;
+  document.getElementById("active-company-bar").style.width = `${pct}%`;
+
+  const filtered = base.filter(item => {
+    if (tFilter !== "All" && item.type !== tFilter) return false;
+    if (q && !item.title.toLowerCase().includes(q) && !item.note.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const listEl = document.getElementById("company-questions-list");
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="py-10 text-center text-xs text-zinc-500">No interview questions match your filter.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(item => {
+    const done = Boolean(state.companySolved[item.id]);
+    const open = Boolean(expandedCompanyNotes[item.id]);
+    const badgeCls = item.type === "Conceptual"
+      ? "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20"
+      : (item.type === "Applied Coding" ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20" : "bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20");
+
+    return `
+      <div class="py-3.5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3 min-w-0">
+            <button type="button" data-comp-q="${item.id}"
+              class="comp-solve-btn mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-zinc-300 dark:border-zinc-600 hover:border-emerald-500'}">
+              ${done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+            </button>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-medium ${done ? 'line-through text-zinc-400' : ''}">${item.title}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                ${item.companies.map(c => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-surface-800 text-zinc-500 dark:text-zinc-400">${c}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full border ${badgeCls}">${item.type}</span>
+            <button type="button" data-comp-note="${item.id}"
+              class="comp-note-btn px-2 py-1 rounded-md text-[11px] text-zinc-500 hover:bg-zinc-100 dark:hover:bg-surface-800 transition">
+              ${open ? "Hide Key" : "Answer Key"}
+            </button>
+          </div>
+        </div>
+        ${open ? `<div class="mt-2.5 ml-8 p-2.5 rounded-lg bg-zinc-100 dark:bg-surface-850 border border-zinc-200/70 dark:border-zinc-800 text-xs text-zinc-700 dark:text-zinc-300">${item.note}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderSoundGrid() {
+  const grid = document.getElementById("sound-grid");
+  if (!grid) return;
+  grid.innerHTML = AMBIENT_SOUNDS.map(s => {
+    const active = activeSoundId === s.id;
+    return `
+      <button type="button" data-sound-id="${s.id}"
+        class="sound-btn p-3 rounded-xl border text-left transition flex flex-col gap-1 ${active ? 'border-emerald-500 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300' : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-surface-850 hover:border-zinc-300 dark:hover:border-zinc-700'}">
+        <div class="flex items-center justify-between">
+          <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+          ${active ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>' : ''}
+        </div>
+        <span class="text-xs font-semibold mt-1">${s.name}</span>
+        <span class="text-[10px] text-zinc-500 dark:text-zinc-400">${s.desc}</span>
+      </button>
+    `;
+  }).join("");
+  lucide.createIcons();
+}
+
+function renderFocusSelect() {
+  const sel = document.getElementById("focus-module-select");
+  if (!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = ALL_MODULES.map(mod => {
+    const done = state.completedTracks[`${mod.id}_c`] && state.completedTracks[`${mod.id}_a`] ? "✓ " : "";
+    return `<option value="${mod.id}">P${mod.phaseId} · ${done}${mod.title}</option>`;
+  }).join("");
+  if (prev && ALL_MODULES.some(m => m.id === prev)) sel.value = prev;
+  updateFocusModuleMeta();
+}
+
+function renderRewardsTab(m) {
+  document.getElementById("rank-title").textContent = `Level ${m.level} · ${m.rankName}`;
+  document.getElementById("rank-xp-next").textContent = `${m.xpInLevel} / 350 XP`;
+  document.getElementById("rank-xp-bar").style.width = `${Math.round((m.xpInLevel / 350) * 100)}%`;
+  document.getElementById("rewards-coins-big").textContent = String(m.availableCoins);
+  document.getElementById("rewards-focus-count").textContent = String(state.focusSessions || 0);
+
+  const allPrizes = [...DEFAULT_PRIZES, ...(state.customPrizes || [])];
+  document.getElementById("prize-shop-grid").innerHTML = allPrizes.map(pr => {
+    const can = m.availableCoins >= pr.cost;
+    return `
+      <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-surface-850 flex flex-col justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl leading-none">${pr.icon || "🎁"}</span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-semibold leading-snug">${pr.title}</div>
+            <div class="text-xs font-mono text-amber-600 dark:text-amber-400 mt-1">${pr.cost} Coins</div>
+          </div>
+        </div>
+        <button type="button" data-prize-id="${pr.id}"
+          class="redeem-prize-btn w-full py-1.5 rounded-lg text-xs font-semibold transition ${can ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-zinc-200 dark:bg-surface-800 text-zinc-500 cursor-not-allowed'}">
+          ${can ? "Redeem Prize" : `Need ${pr.cost - m.availableCoins} more`}
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  const phDone = (pid) => {
+    const ph = ML_PHASES.find(p => p.id === pid);
+    return ph ? ph.modules.reduce((acc, mod) => acc + (state.completedTracks[`${mod.id}_c`] ? 1 : 0) + (state.completedTracks[`${mod.id}_a`] ? 1 : 0), 0) : 0;
+  };
+  const badges = [
+    { name: "First Gradient", desc: "Complete your first ML roadmap track", cur: Math.min(1, m.totalTracksDone), goal: 1 },
+    { name: "Math Foundations", desc: "Complete all 8 tracks in Phase 1", cur: phDone(1), goal: 8 },
+    { name: "7-Day ML Chain", desc: "Log everyday progress for 7 days straight", cur: Math.min(7, m.streak), goal: 7 },
+    { name: "Theory & Intuition", desc: "Master 10+ Conceptual Quiz questions", cur: Math.min(10, m.quizCount), goal: 10 },
+    { name: "Hands-On Builder", desc: "Complete 5+ Applied Coding Labs", cur: Math.min(5, m.labsCount), goal: 5 },
+    { name: "Transformer Builder", desc: "Complete Phase 5 (Attention & GPT)", cur: phDone(5), goal: 8 },
+    { name: "RAG & LoRA Ready", desc: "Complete Phase 6 (Modern LLMs)", cur: phDone(6), goal: 8 },
+    { name: "Full-Stack ML Engineer", desc: "Complete all 68 roadmap tracks", cur: m.totalTracksDone, goal: ALL_MODULES.length * 2 }
+  ];
+
+  document.getElementById("badges-grid").innerHTML = badges.map(b => {
+    const ok = b.cur >= b.goal;
+    const pct = b.goal ? Math.round((b.cur / b.goal) * 100) : 0;
+    return `
+      <div class="p-3.5 rounded-xl border ${ok ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-surface-850'}">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold ${ok ? 'text-emerald-600 dark:text-emerald-400' : ''}">${ok ? '★ ' : ''}${b.name}</span>
+          <span class="text-[11px] font-mono text-zinc-500">${b.cur}/${b.goal}</span>
+        </div>
+        <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">${b.desc}</p>
+        <div class="h-1 rounded-full bg-zinc-200 dark:bg-surface-700 overflow-hidden mt-2">
+          <div class="h-full ${ok ? 'bg-emerald-500' : 'bg-sky-500'} rounded-full" style="width: ${pct}%"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const logEl = document.getElementById("redemption-log");
+  if (!state.redemptions || !state.redemptions.length) {
+    logEl.innerHTML = `<p class="text-xs text-zinc-500">No prizes claimed yet. Earn Coins through concepts, labs, and quizzes!</p>`;
+  } else {
+    logEl.innerHTML = state.redemptions.slice(0, 12).map(r => `
+      <div class="p-2.5 rounded-lg bg-zinc-50 dark:bg-surface-850 border border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+        <div class="min-w-0 truncate"><span class="mr-1.5">${r.icon}</span><span class="text-zinc-800 dark:text-zinc-200 font-medium">${r.title}</span></div>
+        <span class="font-mono text-[10px] text-zinc-400 shrink-0">${r.date}</span>
+      </div>
+    `).join("");
+  }
+}
+
+function renderToolkitTab() {
+  document.getElementById("ml-snippets-list").innerHTML = ML_SNIPPETS.map((item, idx) => `
+    <button type="button" data-snip-idx="${idx}"
+      class="snip-copy-btn w-full text-left p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-surface-850 hover:border-emerald-500/50 transition group">
+      <div class="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">
+        <span class="font-medium">${item.title}</span>
+        <span class="opacity-0 group-hover:opacity-100 text-emerald-500 transition">Click to copy</span>
+      </div>
+      <code class="text-xs font-mono text-zinc-800 dark:text-zinc-200 break-all">${item.code}</code>
+    </button>
+  `).join("");
+
+  document.getElementById("phase-overview-grid").innerHTML = ML_PHASES.map(ph => {
+    const done = ph.modules.reduce((acc, mod) => acc + (state.completedTracks[`${mod.id}_c`] ? 1 : 0) + (state.completedTracks[`${mod.id}_a`] ? 1 : 0), 0);
+    const tot = ph.modules.length * 2;
+    const pct = tot ? Math.round((done / tot) * 100) : 0;
+    return `
+      <button type="button" data-jump-phase="${ph.id}"
+        class="phase-jump-btn text-left p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-surface-850 hover:border-emerald-500/50 transition">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-medium truncate">P${ph.id} · ${ph.title}</span>
+          <span class="font-mono text-[11px] text-zinc-500">${done}/${tot}</span>
+        </div>
+        <div class="h-1.5 rounded-full bg-zinc-200 dark:bg-surface-700 overflow-hidden">
+          <div class="h-full bg-emerald-500 rounded-full" style="width: ${pct}%"></div>
+        </div>
+      </button>
+    `;
+  }).join("");
+}
+
+function switchTab(tabName) {
+  activeTab = tabName;
+  document.querySelectorAll(".tab-view").forEach(el => el.classList.add("hidden"));
+  const target = document.getElementById(`view-${tabName}`);
+  if (target) target.classList.remove("hidden");
+  document.querySelectorAll(".nav-tab").forEach(btn => {
+    const isAct = btn.getAttribute("data-tab") === tabName;
+    btn.className = `nav-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5 ${
+      isAct ? "border-emerald-600 text-emerald-600 dark:border-emerald-400 dark:text-emerald-400" : "border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+    }`;
+  });
+  if (tabName !== "focus") {
+    document.body.classList.remove("zen-active");
+    document.getElementById("zen-toggle-label").textContent = "Zen Mode";
+  }
+}
+
+function renderAll() {
+  const m = computeMetrics();
+  renderQuote();
+  renderHeaderAndStats(m);
+  renderActivityStrip(m);
+  renderRoadmapPhase(m);
+  renderPracticeArena(m);
+  renderCompaniesTab();
+  renderFocusSelect();
+  renderSoundGrid();
+  renderRewardsTab(m);
+  renderToolkitTab();
+  updateReminderCountdown();
+  update4AMIndicators();
+  lucide.createIcons();
+}
+
+function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard!", "info")).catch(() => fallbackCopy(text));
+  } else fallbackCopy(text);
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); showToast("Copied to clipboard!", "info"); } catch (e) {}
+  ta.remove();
+}
+
+// ==================== INIT & EVENTS ====================
+function applyTheme(theme) {
+  state.theme = theme;
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  saveState();
+}
+
+function init() {
+  applyTheme(state.theme || "dark");
+  document.getElementById("daily-goal-select").value = String(state.dailyGoal || 2);
+  document.getElementById("reminder-toggle").checked = Boolean(state.reminder.enabled);
+  document.getElementById("reminder-time-input").value = state.reminder.time || "21:00";
+
+  document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"))));
+  document.getElementById("header-consistency-btn").addEventListener("click", () => switchTab("rewards"));
+  document.getElementById("header-coins-btn").addEventListener("click", () => switchTab("rewards"));
+  document.getElementById("header-focus-btn").addEventListener("click", () => switchTab("focus"));
+  document.getElementById("theme-toggle-btn").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+
+  document.getElementById("next-quote-btn").addEventListener("click", () => {
+    state.quoteIndex = (state.quoteIndex + 1) % QUOTES.length; saveState(); renderQuote();
+  });
+  setInterval(() => { state.quoteIndex = (state.quoteIndex + 1) % QUOTES.length; saveState(); renderQuote(); }, 15 * 60 * 1000);
+
+  document.getElementById("daily-goal-select").addEventListener("change", (e) => {
+    state.dailyGoal = Number(e.target.value) || 2; saveState(); renderAll();
+  });
+
+  document.getElementById("prev-phase-btn").addEventListener("click", () => { if (selectedPhase > 1) { selectedPhase--; renderAll(); } });
+  document.getElementById("next-phase-btn").addEventListener("click", () => { if (selectedPhase < ML_PHASES.length) { selectedPhase++; renderAll(); } });
+
+  document.getElementById("practice-mode-conceptual").addEventListener("click", () => { practiceMode = "conceptual"; renderAll(); });
+  document.getElementById("practice-mode-applied").addEventListener("click", () => { practiceMode = "applied"; renderAll(); });
+  document.getElementById("quiz-phase-filter").addEventListener("change", () => renderAll());
+
+  document.getElementById("company-search-input").addEventListener("input", () => { renderCompaniesTab(); lucide.createIcons(); });
+  document.getElementById("company-type-filter").addEventListener("change", () => { renderCompaniesTab(); lucide.createIcons(); });
+
+  // Delegated clicks
+  document.addEventListener("click", (e) => {
+    const pBtn = e.target.closest(".phase-pill-btn");
+    if (pBtn) { selectedPhase = Number(pBtn.getAttribute("data-phase-id")); renderAll(); return; }
+
+    const tBtn = e.target.closest(".track-toggle-btn");
+    if (tBtn) { toggleModuleTrack(tBtn.getAttribute("data-mod-id"), tBtn.getAttribute("data-kind")); return; }
+
+    const fMod = e.target.closest(".focus-mod-btn");
+    if (fMod) {
+      switchTab("focus");
+      const sel = document.getElementById("focus-module-select");
+      if (sel) { sel.value = fMod.getAttribute("data-focus-mod"); updateFocusModuleMeta(); }
+      return;
+    }
+
+    const hBtn = e.target.closest(".habit-toggle-btn");
+    if (hBtn) { toggleHabit(hBtn.getAttribute("data-habit-key")); return; }
+
+    const qBtn = e.target.closest(".quiz-opt-btn");
+    if (qBtn) { answerQuiz(qBtn.getAttribute("data-quiz-id"), Number(qBtn.getAttribute("data-opt-idx"))); return; }
+
+    const labComp = e.target.closest(".lab-complete-btn");
+    if (labComp) { toggleLabComplete(labComp.getAttribute("data-lab-complete")); return; }
+
+    const labChk = e.target.closest(".lab-chk-btn");
+    if (labChk) {
+      const lid = labChk.getAttribute("data-lab-chk"), cIdx = labChk.getAttribute("data-chk-idx");
+      if (!state.labChecks[lid]) state.labChecks[lid] = {};
+      state.labChecks[lid][cIdx] = !state.labChecks[lid][cIdx];
+      saveState(); renderAll(); return;
+    }
+
+    const labSol = e.target.closest(".lab-sol-btn");
+    if (labSol) {
+      const lid = labSol.getAttribute("data-lab-sol");
+      expandedLabSolutions[lid] = !expandedLabSolutions[lid];
+      renderAll(); return;
+    }
+
+    const copySol = e.target.closest(".copy-sol-btn");
+    if (copySol) {
+      const lab = APPLIED_LABS.find(l => l.id === copySol.getAttribute("data-copy-sol"));
+      if (lab) copyTextSafe(lab.solution);
+      return;
+    }
+
+    const compPill = e.target.closest(".company-pill-btn");
+    if (compPill) { selectedCompany = compPill.getAttribute("data-company"); renderCompaniesTab(); lucide.createIcons(); return; }
+
+    const compSolve = e.target.closest(".comp-solve-btn");
+    if (compSolve) { toggleCompanyQ(compSolve.getAttribute("data-comp-q")); return; }
+
+    const compNote = e.target.closest(".comp-note-btn");
+    if (compNote) {
+      const id = compNote.getAttribute("data-comp-note");
+      expandedCompanyNotes[id] = !expandedCompanyNotes[id];
+      renderCompaniesTab(); lucide.createIcons(); return;
+    }
+
+    const soundBtn = e.target.closest(".sound-btn");
+    if (soundBtn) { playAmbientSound(soundBtn.getAttribute("data-sound-id")); return; }
+
+    const redeemBtn = e.target.closest(".redeem-prize-btn");
+    if (redeemBtn) { redeemPrize(redeemBtn.getAttribute("data-prize-id")); return; }
+
+    const snipBtn = e.target.closest(".snip-copy-btn");
+    if (snipBtn) {
+      const item = ML_SNIPPETS[Number(snipBtn.getAttribute("data-snip-idx"))];
+      if (item) copyTextSafe(item.code);
+      return;
+    }
+
+    const pJump = e.target.closest(".phase-jump-btn");
+    if (pJump) { selectedPhase = Number(pJump.getAttribute("data-jump-phase")); switchTab("roadmap"); renderAll(); return; }
+  });
+
+  // Save lab scratchpad notes on input
+  document.addEventListener("input", (e) => {
+    const pad = e.target.closest(".lab-scratchpad");
+    if (pad) {
+      state.labNotes = state.labNotes || {};
+      state.labNotes[pad.getAttribute("data-lab-note")] = pad.value;
+      saveState();
+    }
+  });
+
+  // Reminder controls
+  document.getElementById("reminder-toggle").addEventListener("change", (e) => {
+    state.reminder.enabled = e.target.checked;
+    if (state.reminder.enabled && "Notification" in window && Notification.permission === "default") {
+      try { Notification.requestPermission(); } catch (err) {}
+    }
+    saveState(); updateReminderCountdown();
+  });
+  document.getElementById("reminder-time-input").addEventListener("change", (e) => {
+    state.reminder.time = e.target.value || "21:00"; saveState(); updateReminderCountdown();
+    showToast(`Daily ML reminder set for ${state.reminder.time}`, "info");
+  });
+  document.getElementById("test-reminder-btn").addEventListener("click", triggerDailyReminder);
+  setInterval(() => { checkDaily4AMReset(false); updateReminderCountdown(); update4AMIndicators(); }, 15000);
+
+  // Focus Mode controls
+  document.getElementById("zen-toggle-btn").addEventListener("click", () => {
+    const act = document.body.classList.toggle("zen-active");
+    document.getElementById("zen-toggle-label").textContent = act ? "Exit Zen" : "Zen Mode";
+  });
+  document.getElementById("focus-module-select").addEventListener("change", updateFocusModuleMeta);
+  document.getElementById("mode-countdown-btn").addEventListener("click", () => setTimerMode("countdown"));
+  document.getElementById("mode-stopwatch-btn").addEventListener("click", () => setTimerMode("stopwatch"));
+  document.getElementById("timer-start-btn").addEventListener("click", toggleTimer);
+  document.getElementById("timer-reset-btn").addEventListener("click", resetTimer);
+  document.querySelectorAll(".preset-btn").forEach(btn => btn.addEventListener("click", () => {
+    stopTimerInterval(); countdownDurationSec = Number(btn.getAttribute("data-mins")) * 60; timerSeconds = countdownDurationSec; updateTimerUI();
+  }));
+  document.getElementById("set-custom-mins-btn").addEventListener("click", () => {
+    const val = Math.max(1, Math.min(180, Number(document.getElementById("custom-mins-input").value) || 40));
+    stopTimerInterval(); countdownDurationSec = val * 60; timerSeconds = countdownDurationSec; updateTimerUI();
+    showToast(`Timer set to ${val} minutes.`, "info");
+  });
+
+  document.getElementById("sound-volume-slider").addEventListener("input", (e) => {
+    const v = Number(e.target.value); masterVolume = v / 100;
+    document.getElementById("sound-volume-val").textContent = `${v}%`;
+    if (masterGain && !isMuted) masterGain.gain.value = masterVolume;
+  });
+  document.getElementById("sound-mute-btn").addEventListener("click", () => {
+    isMuted = !isMuted;
+    if (masterGain) masterGain.gain.value = isMuted ? 0 : masterVolume;
+    document.getElementById("mute-icon").setAttribute("data-lucide", isMuted ? "volume-x" : "volume-2");
+    lucide.createIcons();
+  });
+
+  // Custom Prize Form
+  document.getElementById("open-custom-prize-btn").addEventListener("click", () => document.getElementById("custom-prize-form").classList.toggle("hidden"));
+  document.getElementById("custom-prize-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.getElementById("prize-title-input").value.trim();
+    const cost = Math.max(10, Number(document.getElementById("prize-cost-input").value) || 100);
+    if (!title) return;
+    state.customPrizes.push({ id: "custom_" + Date.now(), title, cost, icon: "🎁" });
+    saveState(); document.getElementById("prize-title-input").value = "";
+    document.getElementById("custom-prize-form").classList.add("hidden");
+    showToast(`Added custom prize "${title}" (${cost} Coins).`, "info");
+    renderAll();
+  });
+
+  // Sync Modal
+  const modal = document.getElementById("sync-modal"), ta = document.getElementById("sync-textarea");
+  const copyBtn = document.getElementById("sync-copy-btn"), applyBtn = document.getElementById("sync-apply-btn");
+  document.getElementById("export-data-btn").addEventListener("click", () => {
+    document.getElementById("sync-modal-title").textContent = "Export ML Progress JSON";
+    document.getElementById("sync-modal-desc").textContent = "Copy this JSON to back up or transfer your ML roadmap progress between phone and laptop.";
+    ta.value = JSON.stringify(state, null, 2); ta.readOnly = true;
+    copyBtn.classList.remove("hidden"); applyBtn.classList.add("hidden");
+    modal.classList.remove("hidden"); modal.classList.add("flex");
+  });
+  document.getElementById("import-data-btn").addEventListener("click", () => {
+    document.getElementById("sync-modal-title").textContent = "Import ML Progress JSON";
+    document.getElementById("sync-modal-desc").textContent = "Paste previously exported JSON below to restore your roadmap, labs, coins, and streak.";
+    ta.value = ""; ta.readOnly = false;
+    copyBtn.classList.add("hidden"); applyBtn.classList.remove("hidden");
+    modal.classList.remove("hidden"); modal.classList.add("flex");
+  });
+  document.getElementById("close-sync-modal").addEventListener("click", () => { modal.classList.add("hidden"); modal.classList.remove("flex"); });
+  copyBtn.addEventListener("click", () => copyTextSafe(ta.value));
+  applyBtn.addEventListener("click", () => {
+    try {
+      const parsed = JSON.parse(ta.value);
+      if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON");
+      state = { ...loadState(), ...parsed }; saveState();
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+      showToast("ML progress imported!", "success"); renderAll();
+    } catch (err) { showToast("Invalid JSON format.", "warn"); }
+  });
+
+  checkDaily4AMReset(true);
+  setTimerMode("countdown");
+  switchTab("roadmap");
+  renderAll();
+}
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
